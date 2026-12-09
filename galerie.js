@@ -363,6 +363,11 @@ for (const planche of planches) {
     preview.dataset.format = value;
     showPreview(thumbnail, planche, Boolean(format.panorama));
   }));
+  card.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'mouse') return;
+    const focused = document.activeElement;
+    if (card.contains(focused) && focused instanceof HTMLElement) focused.blur();
+  });
   card.append(preview, details);
   gallery.append(card);
 }
