@@ -5,36 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Inside Tech : télécharge des fonds d’écran pour PC et TV en 16:9 et 21:9.">
 <title>Inside Tech — Fonds d’écran pour tous vos écrans</title>
-<link rel="stylesheet" href="style.css?v=compteur-visiteurs">
-<script type="module" src="galerie.js?v=inside-tech-20261209"></script>
-<style>
-.hero { --hero-wallpaper: none; }
-#back-to-top {
-  position: fixed;
-  inset-inline-end: max(1rem, env(safe-area-inset-right));
-  inset-block-end: max(1rem, env(safe-area-inset-bottom));
-  z-index: 10;
-  padding: .65rem 1rem;
-  border: 1px solid #536780;
-  border-radius: .65rem;
-  background: #101d2c;
-  color: #fff;
-  text-decoration: none;
-  white-space: nowrap;
-}
-#back-to-top:hover { background: #253951; }
-#back-to-top:focus-visible { outline: 2px solid #9ed5ff; outline-offset: 3px; }
-</style>
+<link rel="stylesheet" href="style.css?v=galerie-luxe-2">
+<script type="module" src="galerie.js?v=galerie-luxe-2"></script>
+
 </head>
 <body>
-<header class="wrap top" id="haut" tabindex="-1"><a class="brand" href="#haut"><span class="mark" aria-hidden="true">⌖</span> Inside Tech</a><a href="#collection">Collection</a></header>
+<header class="wrap top" id="haut" tabindex="-1"><a class="brand" href="#haut"><span class="mark" aria-hidden="true">IT</span><span>INSIDE TECH<small>GALERIE NUMÉRIQUE</small></span></a><nav><a href="#collection">La collection</a></nav></header>
 <main class="wrap">
 <section class="hero" aria-labelledby="titre">
-<div class="intro"><p class="eyebrow">INSIDE TECH</p><h1 id="titre">Des fonds d’écran<br><em>Pour tous vos écrans.</em></h1><a class="cta" href="#collection">Voir les fonds d’écran</a></div>
-<button class="hero-image" data-planche="" aria-label="Agrandir le fond d’écran"><img alt="" width="2048" height="1152"><span>Aperçu</span></button>
+<div class="intro"><p class="eyebrow">L’art numérique · En libre accès</p><h1 id="titre">L’objet devient<br><em>une œuvre.</em></h1><p class="hero-copy">Une collection de fonds d’écran où la technologie rencontre l’art. Chaque détail mérite votre regard.</p><a class="cta" href="#collection">Découvrir la collection <span aria-hidden="true">↘</span></a></div>
+<div class="hero-image"><img src="vitrine.webp" alt="Composition artistique d’une montre mécanique dorée" width="1920" height="798" fetchpriority="high"></div>
 </section>
 <section id="collection" aria-labelledby="collection-title">
-<div class="section-head"><h2 id="collection-title" tabindex="-1">Fonds d’écran à télécharger</h2></div>
+<div class="section-head"><div><p class="eyebrow">La galerie / 01</p><h2 id="collection-title" tabindex="-1">Les œuvres</h2></div></div>
 <div class="grid" id="gallery"></div>
 <nav class="pagination" aria-label="Pages de la galerie" hidden>
 <button type="button" id="gallery-prev" aria-controls="gallery">Précédente</button>
@@ -43,8 +26,9 @@
 </nav>
 <noscript><p>Active JavaScript pour consulter les fonds d’écran Inside Tech.</p></noscript>
 </section>
+<section class="manifesto"><p class="eyebrow">L’esprit Inside Tech</p><h2>Le détail fait la différence.</h2><p>Des compositions pensées pour vos écrans, du format classique au panoramique. Le plaisir de l’image, sans compromis sur la résolution.</p></section>
 </main>
-<footer class="wrap"><a class="brand" href="#haut"><span class="mark" aria-hidden="true">⌖</span> Inside Tech</a><a id="back-to-top" href="#haut" hidden>Retour en haut</a><p class="visitor-count" id="visitor-count" hidden></p></footer>
+<footer class="wrap"><a class="brand" href="#haut"><span class="mark" aria-hidden="true">IT</span><span>INSIDE TECH<small>GALERIE NUMÉRIQUE</small></span></a><a id="back-to-top" href="#haut" hidden>Retour en haut</a><p class="visitor-count" id="visitor-count" hidden></p></footer>
 <dialog aria-labelledby="planche-title">
 <div class="viewer-head"><h2 id="planche-title"></h2><form method="dialog"><button autofocus>Fermer</button></form></div>
 <div class="viewport" tabindex="0" aria-label="Zone de la planche"><img id="large-image" alt=""></div>
