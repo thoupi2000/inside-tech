@@ -68,3 +68,13 @@ dialog{background:var(--bg);color:var(--white);padding:0;border:1px solid var(--
 /* Résolutions : contour discret, sans halo orange */
 .downloads select:focus-visible{outline:1px solid #514a3d;outline-offset:0}
 .downloads select:focus{box-shadow:none}
+
+/* Visionneuse immersive : commandes superposées, sans déplacement de l’œuvre */
+@media (hover:hover) and (pointer:fine) and (min-width:1001px){
+ dialog[open]{grid-template-rows:minmax(0,1fr)}
+ dialog .viewport{grid-row:1;grid-column:1}
+ dialog .viewer-head,dialog .viewer-controls{position:absolute;left:0;right:0;z-index:5;opacity:0;pointer-events:none;transition:opacity .25s}
+ dialog .viewer-head{top:0;background:linear-gradient(#111e,#1110);padding-bottom:32px}
+ dialog .viewer-controls{bottom:0;background:linear-gradient(#1110,#111f);padding-top:32px;border-top:0}
+ dialog:hover .viewer-head,dialog:hover .viewer-controls,dialog:has(:focus-visible:not(select):not([autofocus])) .viewer-head,dialog:has(:focus-visible:not(select):not([autofocus])) .viewer-controls{opacity:1;pointer-events:auto}
+}
