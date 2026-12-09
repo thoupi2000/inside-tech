@@ -17,6 +17,12 @@
      const asset = new URL(file, document.baseURI).href;
      overlay.style.backgroundImage=`url("${asset}")`;
      overlay.style.backgroundSize='100% 100%'; overlay.style.backgroundRepeat='no-repeat';
+     if (/essence de l[’']imaginaire/i.test(title)) {
+       const emblem=document.createElement('span');
+       emblem.style.cssText='position:absolute;left:84.1%;top:46%;width:7.3%;aspect-ratio:1;pointer-events:none;filter:drop-shadow(0 1px 2px #410800);';
+       emblem.style.background='center / contain no-repeat url("data:image/svg+xml,'+encodeURIComponent("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"><defs><linearGradient id=\"g\" x2=\".8\" y2=\"1\"><stop stop-color=\"#fff5c7\"/><stop offset=\".45\" stop-color=\"#eac16b\"/><stop offset=\"1\" stop-color=\"#a96c20\"/></linearGradient></defs><path fill=\"url(#g)\" stroke=\"#ffe5a0\" stroke-width=\".8\" d=\"M50 4C36 22 38 31 45 47C28 19 8 30 10 47C11 60 23 64 30 55C20 55 21 43 29 44C39 45 43 56 43 64H32V71H43C42 82 35 85 29 85C36 91 44 89 50 97C56 89 64 91 71 85C65 85 58 82 57 71H68V64H57C57 56 61 45 71 44C79 43 80 55 70 55C77 64 89 60 90 47C92 30 72 19 55 47C62 31 64 22 50 4Z\"/></svg>")+'")';
+       overlay.append(emblem);
+     }
      card.append(overlay);
    }
  }
