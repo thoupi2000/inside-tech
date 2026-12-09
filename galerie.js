@@ -121,28 +121,6 @@ function showPreview(img, planche, wide, onChange = () => {}) {
   next();
 }
 
-const hero = document.querySelector('.hero-image');
-const heroStorageKey = 'atlas-preview:last-featured';
-let previousHero = hero.dataset.planche;
-try {
-  previousHero = sessionStorage.getItem(heroStorageKey) ?? previousHero;
-} catch {
-  // The gallery still works when browser storage is disabled.
-}
-
-const candidates = planches.filter(planche => planche.id !== previousHero);
-const featured = candidates[Math.floor(Math.random() * candidates.length)] ?? planches[0];
-hero.dataset.planche = featured.id;
-hero.setAttribute('aria-label', 'Agrandir — ' + featured.titre);
-const featuredImage = hero.querySelector('img');
-featuredImage.alt = featured.titre;
-hero.querySelector('span').textContent = 'Aperçu · ' + featured.titre;
-try {
-  sessionStorage.setItem(heroStorageKey, featured.id);
-} catch {
-  // The next load can still select a featured image.
-}
-
 const formats = [
   { id: '8k', label: '8K UHD · 7 680 × 4 320', width: 7680, height: 4320 },
   { id: '21-9', label: '21:9 · 5 120 × 2 160', width: 5120, height: 2160, panorama: true },
@@ -253,17 +231,6 @@ if (catalogueLoaded) {
   for (const id of Object.keys(remotePanoramas)) delete remotePanoramas[id];
 }
 Object.assign(remotePanoramas, discoveredPanoramas);
-
-function refreshHeroPreview() {
-  const format = recommendFormat(window.screen.width, window.screen.height, window.devicePixelRatio || 1,
-    featured.masterFormat ?? '8k', Boolean(remotePanoramas[featured.id]), Boolean(remoteMasters[featured.id]));
-  showPreview(featuredImage, featured, format?.panorama ?? !remoteMasters[featured.id], url => {
-    hero.closest('.hero').style.setProperty('--hero-wallpaper', `url("${url}")`);
-  });
-}
-refreshHeroPreview();
-window.addEventListener('resize', refreshHeroPreview);
-
 
 async function preparePng(planche, format) {
   const panoramaSource = remotePanoramas[planche.id];
@@ -389,7 +356,10 @@ for (const planche of planches) {
   details.className = 'card-details';
   const label = document.createElement('h3');
   label.textContent = planche.titre;
-  details.append(label, downloadControls(planche, (format, value) => {
+  const edition = document.createElement('p');
+  edition.className = 'edition';
+  edition.textContent = 'Collection Inside Tech · ' + String(planches.indexOf(planche) + 1).padStart(2, '0');
+  details.append(edition, label, downloadControls(planche, (format, value) => {
     preview.dataset.format = value;
     showPreview(thumbnail, planche, Boolean(format.panorama));
   }));
@@ -450,7 +420,9 @@ for (const button of document.querySelectorAll('[data-planche]')) {
   button.addEventListener('click', () => {
     const index = visible.findIndex(planche => planche.id === button.dataset.planche);
     if (index < 0) {
-      filters[0].click();
+      visible = planches;
+      page = 0;
+      renderPage();
     }
     display(visible.findIndex(planche => planche.id === button.dataset.planche), button.dataset.format ?? 'screen');
     dialog.showModal();
