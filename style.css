@@ -99,3 +99,8 @@ dialog .viewport img{border-radius:32px}
 /* Arrondir l'image elle-même, sans les bandes de letterbox */
 dialog .viewport{display:flex;align-items:center;justify-content:center;border-radius:0}
 dialog .viewport:not(.zoomed) img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:32px}
+
+/* Zoom : défilement natif sur les deux axes, sans centrage flex ni overlay sur les barres. */
+dialog .viewport.zoomed{display:block;overflow:auto;min-width:0}
+dialog .viewport.zoomed img{display:block;width:200%;max-width:none;height:auto;max-height:none;border-radius:0}
+@media (hover:hover) and (pointer:fine) and (min-width:1001px){dialog:has(.viewport.zoomed) .viewer-controls{bottom:18px}dialog:has(.viewport.zoomed) .viewer-head,dialog:has(.viewport.zoomed) .viewer-controls{right:18px}}
