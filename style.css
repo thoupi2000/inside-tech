@@ -92,10 +92,10 @@ dialog{--frame-color:#b99a61;border:1px solid var(--frame-color);box-shadow:0 0 
 }
 
 /* Visionneuse assortie aux aperçus de la galerie */
-dialog{border:0;border-radius:60px;box-shadow:none;overflow:hidden}
+dialog{border:0;border-radius:32px;box-shadow:none;overflow:hidden}
 dialog .viewport{border-radius:inherit}
-dialog .viewport img{border-radius:60px}
+dialog .viewport img{border-radius:32px}
 
 /* Arrondir l'image elle-même, sans les bandes de letterbox */
 dialog .viewport{display:flex;align-items:center;justify-content:center;border-radius:0}
-dialog .viewport:not(.zoomed) img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:60px}
+dialog .viewport:not(.zoomed) img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:32px}
