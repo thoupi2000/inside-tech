@@ -1,0 +1,2 @@
+CREATE TABLE IF NOT EXISTS visitors (id TEXT PRIMARY KEY, seen INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS visitors_seen ON visitors(seen);
