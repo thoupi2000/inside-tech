@@ -406,6 +406,49 @@ for (const filter of filters) {
 
 renderPage();
 
+
+// Palette du cadre : analyse de l’aperçu, avec secours si CORS indisponible.
+const framePalettes = new Map();
+let frameRequest = 0;
+function frameColor(color) {
+  dialog.style.setProperty('--frame-color', color);
+}
+async function adaptFrame(url, planche) {
+  const request = ++frameRequest;
+  const name = planche.id;
+  const fixed = /airpods.*abyss/.test(name) ? '#69b6e4'
+    : /playstation|ps5/.test(name) ? '#a7c7df'
+    : /montblanc|rolex|essence.*imaginaire/.test(name) ? '#b99a61' : null;
+  frameColor(fixed || '#b7b7b7');
+  if (fixed) return;
+  if (framePalettes.has(url)) { frameColor(framePalettes.get(url)); return; }
+  try {
+    const sample = new Image();
+    sample.crossOrigin = 'anonymous';
+    sample.src = url;
+    await sample.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 48;
+    const ctx = canvas.getContext('2d', {willReadFrequently:true});
+    ctx.drawImage(sample,0,0,48,48);
+    const pixels = ctx.getImageData(0,0,48,48).data;
+    const bins = Array.from({length:24},()=>({weight:0,r:0,g:0,b:0}));
+    for(let i=0;i<pixels.length;i+=4){
+      const r=pixels[i]/255,g=pixels[i+1]/255,b=pixels[i+2]/255;
+      const max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;
+      if(d<.09 || max<.14 || min>.9) continue;
+      let h=max===r?(g-b)/d:max===g?2+(b-r)/d:4+(r-g)/d;
+      h=(h+6)%6;
+      const bin=bins[Math.floor(h*4)%24],w=d*Math.sqrt(max);
+      bin.weight+=w;bin.r+=r*w;bin.g+=g*w;bin.b+=b*w;
+    }
+    const best=bins.reduce((a,b)=>a.weight>b.weight?a:b);
+    const color=best.weight<8?'#b7b7b7': 'rgb('+[best.r,best.g,best.b].map(v=>Math.round(255*(.35+.65*v/best.weight))).join(',')+')';
+    framePalettes.set(url,color);
+    if(request===frameRequest) frameColor(color);
+  } catch { /* Le cadre neutre reste visible si l’aperçu ne permet pas la lecture des pixels. */ }
+}
+
 function display(index, initialValue) {
   current = (index + visible.length) % visible.length;
   const planche = visible[current];
@@ -414,7 +457,7 @@ function display(index, initialValue) {
   const card = [...gallery.children].find(c => c.dataset.plancheId === planche.id);
   const value = initialValue ?? card?.querySelector('select')?.value;
   document.querySelector('#viewer-download').replaceChildren(downloadControls(planche, (format) => {
-    showPreview(image, planche, Boolean(format.panorama));
+    showPreview(image, planche, Boolean(format.panorama), url => adaptFrame(url, planche));
   }, value));
   viewport.classList.remove('zoomed');
   viewport.scrollTo(0, 0);
