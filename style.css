@@ -104,3 +104,5 @@ dialog .viewport:not(.zoomed) img{display:block;width:auto;height:auto;max-width
 dialog .viewport.zoomed{display:block;overflow:auto;min-width:0}
 dialog .viewport.zoomed img{display:block;width:200%;max-width:none;height:auto;max-height:none;border-radius:0}
 @media (hover:hover) and (pointer:fine) and (min-width:1001px){dialog:has(.viewport.zoomed) .viewer-controls{bottom:18px}dialog:has(.viewport.zoomed) .viewer-head,dialog:has(.viewport.zoomed) .viewer-controls{right:18px}}
+
+dialog .viewport.zoomed img{cursor:grab;user-select:none;-webkit-user-drag:none}
