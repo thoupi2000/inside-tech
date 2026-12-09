@@ -9,7 +9,7 @@
      if(getComputedStyle(card).position==='static') card.style.position='relative';
      const overlay=document.createElement('span');
      overlay.className='noel-decor'; overlay.setAttribute('aria-hidden','true');
-     overlay.style.cssText='position:absolute;inset:0 0 auto;width:100%;height:auto;aspect-ratio:3/1;display:block;pointer-events:none;z-index:3;background:transparent;overflow:visible;';
+     overlay.style.cssText='position:absolute;inset:0 0 auto auto;width:80%;height:auto;aspect-ratio:3/1;display:block;pointer-events:none;z-index:3;background:transparent;overflow:visible;';
      const title = card.closest('.card')?.querySelector('h3')?.textContent || '';
      const file = /rolex/i.test(title) ? assets.rolex : /airpods|iphone|ipod|apple|macbook|ipad/i.test(title) ? assets.apple : assets.generic;
      const asset = new URL(file, document.baseURI).href;
