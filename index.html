@@ -14,8 +14,12 @@
 <main class="wrap">
 <section class="hero" aria-labelledby="titre">
 <div class="intro"><p class="eyebrow">Galerie d’art numérique</p><h1 id="titre">Inside <em>Tech</em></h1><p class="hero-copy">L’art du détail.<br>Le luxe de l’imaginaire.</p><a class="cta" href="#collection">Explorer la galerie</a></div>
-<div class="hero-image watch-clock" role="img" aria-label="Montre mécanique dorée affichant l’heure locale"><img src="vitrine.webp?v=horloge-1" alt="" width="1456" height="1080" fetchpriority="high"><svg class="watch-hands" viewBox="0 0 1456 1080" aria-hidden="true">
+<div class="hero-image watch-clock" role="img" aria-label="Montre mécanique dorée affichant l’heure et la date locales"><img src="vitrine.webp?v=horloge-1" alt="" width="1456" height="1080" fetchpriority="high"><svg class="watch-hands" viewBox="0 0 1456 1080" aria-hidden="true">
 <defs><linearGradient id="hand-gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#80501b"/><stop offset=".25" stop-color="#fff0ad"/><stop offset=".55" stop-color="#d6a33e"/><stop offset="1" stop-color="#865018"/></linearGradient><radialGradient id="hand-pin"><stop stop-color="#fff0a0"/><stop offset=".65" stop-color="#d7a13c"/><stop offset="1" stop-color="#704415"/></radialGradient><filter id="hand-shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="2" dy="4" stdDeviation="3" flood-opacity=".65"/></filter></defs>
+<g fill="#211b13" font-family="Arial, sans-serif" font-weight="700" text-anchor="middle" dominant-baseline="central">
+<text id="watch-day" x="1046" y="511" font-size="25">09</text>
+<text id="watch-month" transform="translate(910 760) rotate(86)" font-size="25" letter-spacing="1">DEC</text>
+</g>
 <g transform="translate(800 510) scale(1.04 1)"><g id="watch-hour" filter="url(#hand-shadow)"><path d="M-10 18 L-11 -105 A29 29 0 1 1 11 -105 L10 18 Z M-12 -159 L0 -193 L12 -159 Z" fill="url(#hand-gold)" stroke="#ffe2a0" stroke-width="1.5"/><path d="M-5 -18 L-6 -103 L6 -103 L5 -18 Z" fill="#eee9d5"/><circle cy="-132" r="23" fill="#eee9d5" stroke="#9b681f" stroke-width="2"/><path d="M0 -132 V-155 M0 -132 L-20 -120 M0 -132 L20 -120" fill="none" stroke="#b58232" stroke-width="5"/><path d="M0 -132 V-155 M0 -132 L-20 -120 M0 -132 L20 -120" fill="none" stroke="#ffe5a0" stroke-width="1.5"/></g><g id="watch-minute" filter="url(#hand-shadow)"><path d="M-8 22 L-11 -240 L0 -274 L11 -240 L8 22 Z" fill="url(#hand-gold)" stroke="#ffe2a0" stroke-width="1.5"/><path d="M-5 -25 L-6 -239 L0 -257 L6 -239 L5 -25 Z" fill="#eee9d5" stroke="#a8792d" stroke-width="1"/></g><g id="watch-second" filter="url(#hand-shadow)"><path d="M0 64 V-292" stroke="#d7a74c" stroke-width="3.5"/><circle cy="-216" r="10" fill="url(#hand-gold)" stroke="#ffe2a0" stroke-width="1"/><circle cy="-216" r="6" fill="#eee9d5"/><circle cy="58" r="5" fill="url(#hand-gold)"/></g><circle r="15" fill="url(#hand-pin)" stroke="#f9d782" stroke-width="2"/><circle r="5" fill="#85521c"/></g></svg></div>
 </section>
 <section id="collection" aria-labelledby="collection-title">
@@ -62,9 +66,19 @@ updateBackToTop();
  const hour = document.getElementById('watch-hour');
  const minute = document.getElementById('watch-minute');
  const second = document.getElementById('watch-second');
+ const day = document.getElementById('watch-day');
+ const month = document.getElementById('watch-month');
+ const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+ let lastDate = '';
  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
  function tick() {
    const now = new Date();
+   const dateKey = now.toDateString();
+   if (dateKey !== lastDate) {
+     day.textContent = String(now.getDate()).padStart(2,'0');
+     month.textContent = months[now.getMonth()];
+     lastDate = dateKey;
+   }
    const s = now.getSeconds() + (reduced.matches ? 0 : now.getMilliseconds()/1000);
    const m = now.getMinutes() + s/60;
    const h = now.getHours()%12 + m/60;
