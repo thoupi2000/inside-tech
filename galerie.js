@@ -518,3 +518,25 @@ dialog.addEventListener('click', event => {
   if (backgroundPress && onViewerBackground(event)) dialog.close();
   backgroundPress = false;
 });
+
+// Déplacement de l'image zoomée à la souris.
+let pan = null;
+image.addEventListener('dragstart', event => { if (viewport.classList.contains('zoomed')) event.preventDefault(); });
+image.addEventListener('pointerdown', event => {
+  if (!viewport.classList.contains('zoomed') || event.pointerType !== 'mouse' || event.button !== 0) return;
+  event.preventDefault();
+  pan = {id:event.pointerId,x:event.clientX,y:event.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};
+  image.setPointerCapture(event.pointerId);
+  image.style.cursor = 'grabbing';
+});
+image.addEventListener('pointermove', event => {
+  if (!pan || pan.id !== event.pointerId) return;
+  viewport.scrollLeft = pan.left - (event.clientX - pan.x);
+  viewport.scrollTop = pan.top - (event.clientY - pan.y);
+});
+function stopPan(event) {
+  if (!pan || pan.id !== event.pointerId) return;
+  pan = null;
+  image.style.cursor = '';
+}
+for (const type of ['pointerup','pointercancel','lostpointercapture']) image.addEventListener(type,stopPan);
