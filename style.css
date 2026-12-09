@@ -90,3 +90,8 @@ dialog{--frame-color:#b99a61;border:1px solid var(--frame-color);box-shadow:0 0 
  #gallery .card-details{inset:auto 0 0;border-radius:0 0 14px 14px}
  #gallery .card-preview::after{right:12px;top:12px}
 }
+
+/* Visionneuse assortie aux aperçus de la galerie */
+dialog{border:0;border-radius:14px;box-shadow:none;overflow:hidden}
+dialog .viewport{border-radius:inherit}
+dialog .viewport img{border-radius:14px}
