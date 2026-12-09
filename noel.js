@@ -2,6 +2,8 @@
  const now=new Date(); if (!(now.getMonth()===11 || (now.getMonth()===0 && now.getDate()<7))) return;
  document.documentElement.classList.add('noel');
  const gallery=document.querySelector('#gallery');
+ const hero=document.querySelector('.hero');
+ if(hero && !hero.querySelector('.hero-noel')){const decor=document.createElement('span');decor.className='hero-noel';decor.setAttribute('aria-hidden','true');hero.append(decor);}
  const assets = { rolex: 'noel-rolex.webp', apple: 'noel-apple.webp', generic: 'noel-decor.webp' };
  function decorate(){
    for(const card of gallery.querySelectorAll('.card-preview')){
