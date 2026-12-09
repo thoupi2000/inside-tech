@@ -28,3 +28,6 @@ dialog{background:var(--bg);color:var(--white);padding:0;border:1px solid var(--
 /* Boutons champagne poli */
 .download{background:linear-gradient(112deg,#b99a61 0%,#ead8ad 38%,#d4b77d 65%,#b99a61 100%);color:#17130d;border:1px solid #e6cfa0;box-shadow:inset 0 1px 0 #fff5,0 3px 12px #0003;transition:background .25s,box-shadow .25s}
 .download:hover{background:linear-gradient(112deg,#d3b77f,#f4e5c4 42%,#e0c58e 72%,#c7a66c);box-shadow:inset 0 1px 0 #fff8,0 4px 16px #c9a66b25}
+
+/* Habillage saisonnier, sans modification des images originales */
+.noel .card-preview{position:relative;border-color:#a88446;box-shadow:0 0 12px #b58b352b;overflow:hidden}.noel-decor{position:absolute;top:8px;left:8px;width:calc(100% - 16px);height:auto;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 3px #0008)}.noel-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:8}.noel-snow i{position:absolute;top:-12px;width:var(--size);height:var(--size);border-radius:50%;background:#fff8e6;box-shadow:0 0 5px #fff8;animation:noel-fall var(--duration) var(--delay) linear infinite}@keyframes noel-fall{to{transform:translate(var(--drift),calc(100vh + 24px))}}@media(prefers-reduced-motion:reduce){.noel-snow{display:none}}
