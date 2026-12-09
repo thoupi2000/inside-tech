@@ -31,3 +31,14 @@ dialog{background:var(--bg);color:var(--white);padding:0;border:1px solid var(--
 
 /* Habillage saisonnier, sans modification des images originales */
 .noel .card-preview{position:relative;border-color:#a88446;box-shadow:0 0 12px #b58b352b;overflow:hidden}.noel-decor{position:absolute;top:8px;left:8px;width:calc(100% - 16px);height:auto;pointer-events:none;z-index:2;filter:drop-shadow(0 2px 3px #0008)}.noel-snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:8}.noel-snow i{position:absolute;top:-12px;width:var(--size);height:var(--size);border-radius:50%;background:#fff8e6;box-shadow:0 0 5px #fff8;animation:noel-fall var(--duration) var(--delay) linear infinite}@keyframes noel-fall{to{transform:translate(var(--drift),calc(100vh + 24px))}}@media(prefers-reduced-motion:reduce){.noel-snow{display:none}}
+
+/* Vitrine Or — décor indépendant du cadran et de ses aiguilles */
+.hero{min-height:clamp(490px,43vw,720px);padding-block:clamp(65px,7vw,115px);grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(12px,2vw,32px);background:transparent;overflow:hidden}
+.hero::before{display:block;inset:0;opacity:1;filter:none;mask-image:linear-gradient(to bottom,transparent,black 8%,black 87%,transparent);background:url('vitrine-or.svg') center/100% 100% no-repeat;z-index:-1}
+.hero .intro{position:relative;z-index:2;align-self:center;transform:translateY(-28px);padding-left:clamp(12px,3vw,48px)}
+.hero h1{font-size:clamp(52px,6.6vw,108px);white-space:nowrap;margin-bottom:24px;text-shadow:0 3px 25px #000}
+.hero .hero-copy{font:italic clamp(23px,2.7vw,42px)/1.28 var(--serif);color:#f2dfb6;max-width:none;text-shadow:0 2px 12px #000;margin-bottom:28px;border-top:1px solid #b99050;padding-top:20px;width:fit-content}
+.hero .cta{border:1px solid #b99050;padding:12px 23px;background:#100e0bd9;color:#f2dfb6;transition:background .2s}.hero .cta:hover{background:#47351e}
+.hero-image.watch-clock{width:96%;justify-self:center;z-index:auto}.hero-image.watch-clock img{mix-blend-mode:lighten}
+.hero-noel{position:absolute;top:0;right:0;width:48%;aspect-ratio:3/1;background:url('noel-rolex.webp') center/contain no-repeat;z-index:3;pointer-events:none}
+@media(max-width:700px){.hero{grid-template-columns:1fr;min-height:0;padding-block:90px 30px;gap:12px}.hero .intro{transform:none;padding-left:8px}.hero h1{font-size:clamp(46px,11vw,76px)}.hero .hero-copy{font-size:clamp(22px,6vw,32px)}.hero-image.watch-clock{width:96%}.hero-noel{width:68%}.hero::before{background-size:cover}}
