@@ -80,4 +80,4 @@ dialog{background:var(--bg);color:var(--white);padding:0;border:1px solid var(--
 }
 
 /* Encadrement champagne de la visionneuse */
-dialog{border:1px solid #b99a61;box-shadow:0 0 0 3px #191815,0 0 0 4px #b99a6166,0 18px 65px #0009}
+dialog{--frame-color:#b99a61;border:1px solid var(--frame-color);box-shadow:0 0 0 3px #191815,0 0 0 4px color-mix(in srgb,var(--frame-color) 40%,transparent),0 18px 65px #0009;transition:border-color .2s,box-shadow .2s}
