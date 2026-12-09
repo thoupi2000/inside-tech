@@ -81,3 +81,12 @@ dialog{background:var(--bg);color:var(--white);padding:0;border:1px solid var(--
 
 /* Encadrement champagne de la visionneuse */
 dialog{--frame-color:#b99a61;border:1px solid var(--frame-color);box-shadow:0 0 0 3px #191815,0 0 0 4px color-mix(in srgb,var(--frame-color) 40%,transparent),0 18px 65px #0009;transition:border-color .2s,box-shadow .2s}
+
+/* Aperçus sans encadrement, coins arrondis */
+#gallery .card-preview{padding:0;border:0;border-radius:14px;overflow:hidden;background:transparent;box-shadow:none}
+#gallery .card-preview img{display:block;border-radius:inherit}
+#gallery .card-preview:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (hover:hover) and (pointer:fine) and (min-width:1001px){
+ #gallery .card-details{inset:auto 0 0;border-radius:0 0 14px 14px}
+ #gallery .card-preview::after{right:12px;top:12px}
+}
