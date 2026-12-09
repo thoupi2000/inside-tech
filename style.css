@@ -78,3 +78,6 @@ dialog{background:var(--bg);color:var(--white);padding:0;border:1px solid var(--
  dialog .viewer-controls{bottom:0;background:linear-gradient(#1110,#111f);padding-top:32px;border-top:0}
  dialog:hover .viewer-head,dialog:hover .viewer-controls,dialog:has(:focus-visible:not(select):not([autofocus])) .viewer-head,dialog:has(:focus-visible:not(select):not([autofocus])) .viewer-controls{opacity:1;pointer-events:auto}
 }
+
+/* Encadrement champagne de la visionneuse */
+dialog{border:1px solid #b99a61;box-shadow:0 0 0 3px #191815,0 0 0 4px #b99a6166,0 18px 65px #0009}
