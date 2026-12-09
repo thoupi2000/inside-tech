@@ -64,3 +64,7 @@ dialog{background:var(--bg);color:var(--white);padding:0;border:1px solid var(--
   #gallery .card-preview::after{content:'';position:absolute;right:17px;top:17px;width:34px;height:34px;z-index:5;border:1px solid #d5bd8b88;border-radius:6px;background:#10100fbb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5e5c4' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4'/%3E%3C/svg%3E") center/20px no-repeat;opacity:0;transition:opacity .25s;pointer-events:none}
   #gallery .card:hover .card-preview::after,#gallery .card:has(:focus-visible) .card-preview::after{opacity:1}
 }
+
+/* Résolutions : contour discret, sans halo orange */
+.downloads select:focus-visible{outline:1px solid #514a3d;outline-offset:0}
+.downloads select:focus{box-shadow:none}
