@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Inside Tech : télécharge des fonds d’écran pour PC et TV en 16:9 et 21:9.">
 <title>Inside Tech — Fonds d’écran pour tous vos écrans</title>
-<link rel="stylesheet" href="style.css?v=galerie-luxe-2">
+<link rel="stylesheet" href="style.css?v=horloge-1">
 <script type="module" src="galerie.js?v=galerie-luxe-2"></script>
 
 </head>
@@ -14,7 +14,9 @@
 <main class="wrap">
 <section class="hero" aria-labelledby="titre">
 <div class="intro"><p class="eyebrow">L’art numérique · En libre accès</p><h1 id="titre">L’objet devient<br><em>une œuvre.</em></h1><p class="hero-copy">Une collection de fonds d’écran où la technologie rencontre l’art. Chaque détail mérite votre regard.</p><a class="cta" href="#collection">Découvrir la collection <span aria-hidden="true">↘</span></a></div>
-<div class="hero-image"><img src="vitrine.webp" alt="Composition artistique d’une montre mécanique dorée" width="1920" height="798" fetchpriority="high"></div>
+<div class="hero-image watch-clock" role="img" aria-label="Montre mécanique dorée affichant l’heure locale"><img src="vitrine.webp?v=horloge-1" alt="" width="1456" height="1080" fetchpriority="high"><svg class="watch-hands" viewBox="0 0 1456 1080" aria-hidden="true">
+<defs><linearGradient id="hand-gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#80501b"/><stop offset=".25" stop-color="#fff0ad"/><stop offset=".55" stop-color="#d6a33e"/><stop offset="1" stop-color="#865018"/></linearGradient><radialGradient id="hand-pin"><stop stop-color="#fff0a0"/><stop offset=".65" stop-color="#d7a13c"/><stop offset="1" stop-color="#704415"/></radialGradient><filter id="hand-shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="2" dy="4" stdDeviation="3" flood-opacity=".65"/></filter></defs>
+<g transform="translate(800 510) scale(1.04 1)"><g id="watch-hour" filter="url(#hand-shadow)"><path d="M-11 20 L-13 -104 L-22 -123 L0 -191 L22 -123 L13 -104 L11 20 Z" fill="url(#hand-gold)" stroke="#ffe2a0" stroke-width="1.5"/><path d="M-7 -26 L-8 -104 L-15 -124 L0 -171 L15 -124 L8 -104 L7 -26 Z" fill="#eee9d5"/></g><g id="watch-minute" filter="url(#hand-shadow)"><path d="M-8 22 L-11 -190 L0 -274 L11 -190 L8 22 Z" fill="url(#hand-gold)" stroke="#ffe2a0" stroke-width="1.5"/><path d="M-5 -25 L-6 -190 L0 -249 L6 -190 L5 -25 Z" fill="#eee9d5"/></g><g id="watch-second" filter="url(#hand-shadow)"><path d="M0 64 V-292" stroke="#d7a74c" stroke-width="4"/><circle cy="-208" r="9" fill="url(#hand-gold)"/><circle cy="-208" r="5" fill="#eee9d5"/></g><circle r="15" fill="url(#hand-pin)" stroke="#f9d782" stroke-width="2"/><circle r="5" fill="#85521c"/></g></svg></div>
 </section>
 <section id="collection" aria-labelledby="collection-title">
 <div class="section-head"><div><p class="eyebrow">La galerie / 01</p><h2 id="collection-title" tabindex="-1">Les œuvres</h2></div></div>
@@ -55,5 +57,24 @@ window.addEventListener('pageshow', updateBackToTop);
 updateBackToTop();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d6026be54e1f47759c38deb14238ae9d"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+(() => {
+ const hour = document.getElementById('watch-hour');
+ const minute = document.getElementById('watch-minute');
+ const second = document.getElementById('watch-second');
+ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+ function tick() {
+   const now = new Date();
+   const s = now.getSeconds() + (reduced.matches ? 0 : now.getMilliseconds()/1000);
+   const m = now.getMinutes() + s/60;
+   const h = now.getHours()%12 + m/60;
+   hour.setAttribute('transform', `rotate(${h*30})`);
+   minute.setAttribute('transform', `rotate(${m*6})`);
+   second.setAttribute('transform', `rotate(${s*6})`);
+   requestAnimationFrame(tick);
+ }
+ tick();
+})();
+</script>
 </body>
 </html>
