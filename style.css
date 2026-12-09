@@ -56,11 +56,11 @@ dialog{background:var(--bg);color:var(--white);padding:0;border:1px solid var(--
   #gallery .card-preview{position:relative}
   #gallery .card-preview:hover{transform:none}
   #gallery .card-details{position:absolute;inset:auto 9px 9px;z-index:4;padding:36px 16px 14px;background:linear-gradient(transparent,rgba(10,9,7,.94) 45%,rgba(10,9,7,.98));opacity:0;transform:translateY(5px);pointer-events:none;transition:opacity .25s,transform .25s}
-  #gallery .card:hover .card-details,#gallery .card:focus-within .card-details{opacity:1;transform:none;pointer-events:auto}
+  #gallery .card:hover .card-details,#gallery .card:has(:focus-visible) .card-details{opacity:1;transform:none;pointer-events:auto}
   #gallery .card-details .edition{margin-bottom:4px;font-size:9px}
   #gallery .card-details h3{font-size:clamp(20px,2vw,30px);margin-bottom:10px}
   #gallery .card-details .downloads{gap:7px}
   #gallery .card-details .downloads select,#gallery .card-details .download{padding:8px 10px;font-size:11px}
   #gallery .card-preview::after{content:'';position:absolute;right:17px;top:17px;width:34px;height:34px;z-index:5;border:1px solid #d5bd8b88;border-radius:6px;background:#10100fbb url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f5e5c4' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4'/%3E%3C/svg%3E") center/20px no-repeat;opacity:0;transition:opacity .25s;pointer-events:none}
-  #gallery .card:hover .card-preview::after,#gallery .card:focus-within .card-preview::after{opacity:1}
+  #gallery .card:hover .card-preview::after,#gallery .card:has(:focus-visible) .card-preview::after{opacity:1}
 }
