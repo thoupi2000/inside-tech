@@ -2,7 +2,7 @@
  const now=new Date(); if (!(now.getMonth()===11 || (now.getMonth()===0 && now.getDate()<7))) return;
  document.documentElement.classList.add('noel');
  const gallery=document.querySelector('#gallery');
- const asset = new URL('noel-decor.webp', document.baseURI).href;
+ const assets = { rolex: 'noel-rolex.webp', apple: 'noel-apple.webp', generic: 'noel-decor.webp' };
  function decorate(){
    for(const card of gallery.querySelectorAll('.card-preview')){
      if(card.querySelector('.noel-decor') || !card.querySelector('img')) continue;
@@ -10,6 +10,9 @@
      const overlay=document.createElement('span');
      overlay.className='noel-decor'; overlay.setAttribute('aria-hidden','true');
      overlay.style.cssText='position:absolute;inset:0 0 auto;width:100%;height:auto;aspect-ratio:3/1;display:block;pointer-events:none;z-index:3;background:transparent;overflow:visible;';
+     const title = card.closest('.card')?.querySelector('h3')?.textContent || '';
+     const file = /rolex/i.test(title) ? assets.rolex : /airpods|iphone|ipod|apple|macbook|ipad/i.test(title) ? assets.apple : assets.generic;
+     const asset = new URL(file, document.baseURI).href;
      overlay.style.backgroundImage=`url("${asset}")`;
      overlay.style.backgroundSize='100% 100%'; overlay.style.backgroundRepeat='no-repeat';
      card.append(overlay);
