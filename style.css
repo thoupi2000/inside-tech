@@ -17,3 +17,10 @@ dialog{background:var(--bg);color:var(--white);padding:0;border:1px solid var(--
 .hero-image.watch-clock{position:relative;isolation:isolate;mask-image:linear-gradient(to right,transparent,black 7%,black 95%,transparent),linear-gradient(to bottom,transparent,black 4%,black 96%,transparent);mask-composite:intersect}
 .hero-image.watch-clock img{width:100%;height:auto;mask-image:none;mix-blend-mode:normal}
 .watch-hands{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+
+/* Vitrine horlogère : proportions et intégration du noir */
+.hero{background:var(--bg)}
+.hero::before{display:none}
+.hero-image.watch-clock{width:85%;justify-self:center;isolation:auto;mask-image:none;background:transparent}
+.hero-image.watch-clock img{mix-blend-mode:lighten;mask-image:linear-gradient(to right,transparent,black 7%,black 95%,transparent),linear-gradient(to bottom,transparent,black 4%,black 94%,transparent);mask-composite:intersect}
+@media(max-width:700px){.hero-image.watch-clock{width:90%}}
