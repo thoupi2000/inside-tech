@@ -6,7 +6,7 @@ const url=(file)=>root+encodeURIComponent(variants[variant][1])+'/'+file;
 const card=document.createElement('article');card.className='card';card.innerHTML='<button class="card-preview" aria-label="Agrandir la DualSense"><img alt="Manette DualSense" width="2560" height="1440"></button><div class="card-details"><p class="edition">Collection 01 · Gaming</p><h3>Manette DualSense</h3><div class="downloads"><select aria-label="État du micro"><option value="0">Micro activé</option><option value="1">Micro coupé</option></select><button class="download" type="button">Explorer l’œuvre</button></div></div>';gallery.append(card);
 document.querySelector('#empty-gallery').hidden=true;
 const preview=card.querySelector('img');
-function fallback(img,file){img.onerror=()=>{img.onerror=null;if(variant===1)img.src=root+'DualSense-Micro-coupe/'+file;};img.src=url(file);}
+function fallback(img,file){if(img.getAttribute('src')===url(file))return;img.onerror=()=>{img.onerror=null;if(variant===1)img.src=root+'DualSense-Micro-coupe/'+file;};img.src=url(file);}
 function refresh(){fallback(preview,'apercu-qhd.webp');if(dialog.open)show();}
 card.querySelector('select').onchange=e=>{variant=Number(e.target.value);refresh();};
 const controls=document.querySelector('#viewer-download');controls.innerHTML='<div class="downloads"><select aria-label="Micro"><option value="0">Micro activé</option><option value="1">Micro coupé</option></select><select aria-label="Fond"><option value="blanc">Fond blanc</option><option value="transparent">Fond transparent</option></select></div>';
@@ -41,3 +41,29 @@ function outside(e){const r=dialog.getBoundingClientRect();return e.clientX<r.le
 dialog.addEventListener('pointerdown',e=>{outsideDown=e.target===dialog&&outside(e);});
 dialog.addEventListener('click',e=>{if(outsideDown&&e.target===dialog&&outside(e))dialog.close();outsideDown=false;});
 dialog.addEventListener('close',()=>{stopDrag();outsideDown=false;});
+
+/* Pearl viewer controls */
+let scale=1;
+const info=document.createElement('span');info.className='image-info';document.querySelector('.viewer-controls').prepend(info);
+function updateInfo(){info.textContent=full||background==='transparent'?(image.naturalWidth+' × '+image.naturalHeight+' px · PNG · '+(background==='transparent'?'35,13':'30,9')+' Mo'):'2560 × 1440 px · WebP · '+(variant?'364':'363')+' Ko';}
+image.addEventListener('load',updateInfo);
+function applyScale(next,x=viewport.clientWidth/2,y=viewport.clientHeight/2){
+ const oldW=image.offsetWidth||1,oldH=image.offsetHeight||1;
+ const rx=(viewport.scrollLeft+x)/oldW,ry=(viewport.scrollTop+y)/oldH;
+ const was=full;scale=Math.max(1,Math.min(8,next));full=scale>1;
+ viewport.classList.toggle('zoomed',full);image.style.width=full?(scale*100)+'%':'';
+ zoom.setAttribute('aria-pressed',String(full));zoom.textContent=full?'Zoom '+scale.toFixed(1)+'× · Réinitialiser':'Zoom HD';
+ if(was!==full)show();
+ if(full){viewport.scrollLeft=rx*image.offsetWidth-x;viewport.scrollTop=ry*image.offsetHeight-y;}else viewport.scrollTo(0,0);
+}
+zoom.onclick=()=>applyScale(full?1:2);
+viewport.addEventListener('wheel',e=>{e.preventDefault();const r=viewport.getBoundingClientRect();applyScale(scale*(e.deltaY<0?1.18:1/1.18),e.clientX-r.left,e.clientY-r.top);},{passive:false});
+const oldShow=show;show=function(){viewport.classList.toggle('checker',background==='transparent');oldShow();syncButtons();};
+const groups=[];
+function buttonsFor(select){const group=document.createElement('div');group.className='pearl-options';group.setAttribute('role','group');group.setAttribute('aria-label',select.getAttribute('aria-label')||'Options');for(const opt of select.options){const b=document.createElement('button');b.type='button';b.textContent=opt.text; b.onclick=()=>{select.value=opt.value;select.dispatchEvent(new Event('change'));syncButtons();};group.append(b);}select.hidden=true;select.after(group);groups.push([select,group]);}
+function syncButtons(){for(const [s,g] of groups)Array.from(g.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(s.options[i].value===s.value)));}
+[card.querySelector('select'),micro,fond].forEach(buttonsFor);syncButtons();
+const fs=document.createElement('button');fs.type='button';fs.textContent='Plein écran';document.querySelector('.viewer-head').insertBefore(fs,document.querySelector('.viewer-head form'));
+fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await dialog.requestFullscreen();}catch(e){dialog.classList.toggle('expanded');}};
+document.addEventListener('fullscreenchange',()=>{fs.textContent=document.fullscreenElement?'Quitter le plein écran':'Plein écran';});
+dialog.addEventListener('close',()=>{scale=1;image.style.width='';zoom.textContent='Zoom HD';dialog.classList.remove('expanded');if(document.fullscreenElement===dialog)document.exitFullscreen().catch(()=>{});});
