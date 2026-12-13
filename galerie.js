@@ -194,8 +194,10 @@ dialog.addEventListener('close',()=>{resetTap=null;lastResetTap=null;});
 let tapAnimation=null;
 function animateTapZoom(next,x,y){
  if(tapAnimation)tapAnimation.cancel();
- const before=image.getBoundingClientRect();
+ const before=image.getBoundingClientRect(), vr=viewport.getBoundingClientRect();
+ const rx=(vr.left+x-before.left)/before.width,ry=(vr.top+y-before.top)/before.height;
  applyScale(next,x,y);
+ if(next>1){const b=image.getBoundingClientRect();viewport.scrollLeft+=b.left+rx*b.width-(vr.left+viewport.clientWidth/2);viewport.scrollTop+=b.top+ry*b.height-(vr.top+viewport.clientHeight/2);}
  const after=image.getBoundingClientRect();
  if(!after.width||!after.height||matchMedia('(prefers-reduced-motion: reduce)').matches||!image.animate)return;
  const sx=before.width/after.width,sy=before.height/after.height;
