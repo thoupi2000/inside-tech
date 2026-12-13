@@ -106,3 +106,30 @@ dialog .viewport.zoomed img{display:block;width:200%;max-width:none;height:auto;
 @media (hover:hover) and (pointer:fine) and (min-width:1001px){dialog:has(.viewport.zoomed) .viewer-controls{bottom:18px}dialog:has(.viewport.zoomed) .viewer-head,dialog:has(.viewport.zoomed) .viewer-controls{right:18px}}
 
 dialog .viewport.zoomed img{cursor:grab;user-select:none;-webkit-user-drag:none}
+
+/* PEARL — galerie lumineuse */
+:root{color-scheme:light;--bg:#fff;--panel:#f5f6f8;--stroke:#e2e4e8;--white:#17191e;--mute:#626773;--gold:#454e60;--serif:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{background:linear-gradient(180deg,#fff 0%,#f8f9fb 65%,#fff 100%);font-size:15px}
+.wrap{width:min(1480px,calc(100% - 96px))}
+.top{padding-block:22px}.brand{font-weight:650;letter-spacing:.16em}.mark{border-radius:13px;border:1px solid #d5d9df;background:linear-gradient(145deg,#fff 10%,#e0e4ea 48%,#fff 75%,#c9ced7);color:#303642;box-shadow:inset 0 1px 2px #fff,0 4px 12px #25354a14;font-weight:650}
+.hero{margin-block:28px 45px;padding:clamp(28px,5vw,75px);min-height:0;border-radius:32px;border:1px solid #e4e7ec;background:linear-gradient(135deg,#fff,#f1f3f6 55%,#fff);box-shadow:0 24px 70px #263b5810;gap:clamp(24px,4vw,60px);grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.hero::before{display:none}.hero .intro{transform:none;padding:0}.hero h1{font-size:clamp(44px,6vw,92px);font-weight:650;letter-spacing:-.075em;text-shadow:none;white-space:normal}.hero h1 em{font-style:normal;color:#818998;font-weight:450}.hero .hero-copy{font:400 clamp(22px,2.7vw,38px)/1.22 var(--serif);letter-spacing:-.045em;color:#434955;text-shadow:none;border:0;padding:0}.eyebrow,.edition{color:#626b79;letter-spacing:.16em}.hero .cta,.download{border:1px solid #d5d9df;border-radius:100px;background:linear-gradient(155deg,#fff,#e7eaf0 65%,#fdfdfe);color:#202631;box-shadow:inset 0 1px 0 #fff,0 4px 12px #23334b12;font-weight:600}.hero .cta:hover,.download:hover{background:#e2e6ed;color:#151a22}
+.hero-image.watch-clock{width:100%;mix-blend-mode:normal;isolation:isolate;border-radius:22px;overflow:hidden;background:#080808;box-shadow:0 18px 45px #18213125}.hero-image.watch-clock img{mask-image:none;mix-blend-mode:normal}
+#collection{padding-block:50px 80px}.section-head h2,.manifesto h2{font-weight:600;letter-spacing:-.055em}.grid{gap:44px 26px}
+#gallery .card{padding:0 0 24px;border-bottom:1px solid var(--stroke);isolation:auto}
+#gallery .card-preview{background:#fff;border-radius:20px;box-shadow:0 12px 30px #23334b12;border:1px solid #e4e7ec;transition:transform .25s,box-shadow .25s}
+#gallery .card-preview:hover{transform:translateY(-3px);box-shadow:0 18px 40px #23334b20}
+#gallery .card-details{position:static;inset:auto;opacity:1;transform:none;pointer-events:auto;background:none;padding:20px 4px 0;border-radius:0;color:var(--white)}
+#gallery .card-details h3{font-weight:550;font-size:clamp(22px,2.4vw,34px);letter-spacing:-.04em;margin-bottom:16px}
+#gallery .card-preview::after{display:none}.downloads select{border:1px solid #d5d9df;border-radius:12px;background:#fff;color:#252a34}.downloads select:focus-visible{outline:2px solid #7d8798}
+.pagination button,.viewer-controls button,.viewer-head button,#back-to-top{border-radius:100px;background:#fff;color:#303642;border:1px solid #d9dde4;box-shadow:0 3px 10px #23334b0d}
+.manifesto{padding:85px 20px;background:radial-gradient(ellipse at center,#eef1f5,transparent 70%)}
+dialog{background:#fff;color:#17191e;border:1px solid #e1e4ea;border-radius:24px;box-shadow:0 25px 100px #14203540}
+dialog::backdrop{background:#29334488;backdrop-filter:blur(12px)}
+dialog[open]{grid-template-rows:auto minmax(0,1fr) auto}
+dialog .viewport{grid-row:2;grid-column:1;background:#eef0f3}
+dialog .viewer-head,dialog .viewer-controls{position:static;opacity:1;pointer-events:auto;background:#fff;padding:12px 18px;color:#17191e}
+dialog .viewer-controls{border-top:1px solid #e2e4e8}
+dialog .viewport:not(.zoomed) img{border-radius:0}
+@media(max-width:1000px){.wrap{width:calc(100% - 48px)}}
+@media(max-width:700px){.wrap{width:calc(100% - 28px)}.hero{grid-template-columns:1fr;padding:28px 20px;margin-block:16px 30px;border-radius:24px}.hero h1{font-size:clamp(44px,12vw,72px)}.hero-image.watch-clock{width:100%}.grid{gap:28px}.section-head{gap:10px}.manifesto{padding:50px 10px}}
