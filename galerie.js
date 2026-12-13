@@ -16,7 +16,7 @@ micro.onchange=()=>{variant=Number(micro.value);card.querySelector('select').val
 function open(){full=false;background='blanc';viewport.classList.remove('zoomed');document.querySelector('#zoom').setAttribute('aria-pressed','false');dialog.showModal();show();}
 card.querySelector('button').onclick=open;card.querySelector('.download').onclick=open;
 for(const id of ['prev','next'])document.querySelector('#'+id).hidden=true;
-const zoom=document.querySelector('#zoom');zoom.textContent='Haute définition / Zoom';zoom.onclick=()=>{full=!full;viewport.classList.toggle('zoomed',full);zoom.setAttribute('aria-pressed',String(full));show();if(!full)viewport.scrollTo(0,0);};
+const zoom=document.querySelector('#zoom');zoom.textContent='Zoom HD 2.0x';zoom.onclick=()=>{full=!full;viewport.classList.toggle('zoomed',full);zoom.setAttribute('aria-pressed',String(full));show();if(!full)viewport.scrollTo(0,0);};
 refresh();
 
 /* Déplacement à la souris et fermeture hors visionneuse */
@@ -52,7 +52,7 @@ function applyScale(next,x=viewport.clientWidth/2,y=viewport.clientHeight/2){
  const rx=(viewport.scrollLeft+x)/oldW,ry=(viewport.scrollTop+y)/oldH;
  const was=full;scale=Math.max(1,Math.min(8,next));full=scale>1;
  viewport.classList.toggle('zoomed',full);image.style.width=full?(scale*100)+'%':'';
- zoom.setAttribute('aria-pressed',String(full));zoom.textContent=full?'Zoom '+scale.toFixed(1)+'× · Réinitialiser':'Zoom HD';
+ zoom.setAttribute('aria-pressed',String(full));zoom.textContent=full?'Réinitialiser':'Zoom HD 2.0x';
  if(was!==full)show();
  if(full){viewport.scrollLeft=rx*image.offsetWidth-x;viewport.scrollTop=ry*image.offsetHeight-y;}else viewport.scrollTo(0,0);
 }
@@ -68,7 +68,7 @@ fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullsc
 function syncFullscreen(){fs.hidden=document.fullscreenElement===dialog||dialog.classList.contains('expanded');fs.style.display=fs.hidden?'none':'';}
 document.addEventListener('fullscreenchange',syncFullscreen);
 dialog.querySelector('.viewer-head form').addEventListener('submit',async e=>{if(document.fullscreenElement===dialog||dialog.classList.contains('expanded')){e.preventDefault();dialog.classList.remove('expanded');if(document.fullscreenElement===dialog)await document.exitFullscreen();syncFullscreen();}});
-dialog.addEventListener('close',()=>{scale=1;image.style.width='';zoom.textContent='Zoom HD';dialog.classList.remove('expanded');if(document.fullscreenElement===dialog)document.exitFullscreen().catch(()=>{});});
+dialog.addEventListener('close',()=>{scale=1;image.style.width='';zoom.textContent='Zoom HD 2.0x';dialog.classList.remove('expanded');if(document.fullscreenElement===dialog)document.exitFullscreen().catch(()=>{});});
 
 /* Éviter l’enregistrement accidentel en plein écran */
 document.addEventListener('contextmenu',e=>e.preventDefault(),{capture:true});
