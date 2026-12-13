@@ -151,3 +151,9 @@ dialog .viewer-controls{gap:10px}
 /* Alignement du téléchargement avec les sélecteurs */
 #viewer-download .downloads{align-items:center}
 #viewer-download .download{align-self:center;white-space:nowrap;width:auto;margin:0;padding:10px 15px}
+
+/* Galerie sans cadre : intégrer le blanc des œuvres au fond de page */
+#gallery .card-preview{background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible;mix-blend-mode:multiply;transition:transform .25s ease}
+#gallery .card-preview img{background:transparent;border-radius:0}
+#gallery .card-preview:hover{box-shadow:none;transform:translateY(-3px)}
+@media(prefers-reduced-motion:reduce){#gallery .card-preview:hover{transform:none}}
