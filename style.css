@@ -169,4 +169,4 @@ dialog .viewer-controls{gap:10px}
 
 #gallery .card-preview::before{left:10%;right:10%;background:radial-gradient(ellipse at center,rgba(49,180,123,.32) 0%,rgba(49,180,123,.26) 65%,rgba(49,180,123,0) 100%)}
 
-#gallery .card-preview::before{left:19%;right:19%;bottom:-8px;height:20px;background:radial-gradient(ellipse at center,rgba(45,48,53,.34) 0%,rgba(45,48,53,.20) 55%,rgba(45,48,53,0) 100%);filter:blur(8px)}
+#gallery .card-preview::before{left:19%;right:19%;bottom:-8px;height:20px;background:radial-gradient(ellipse at center,rgba(30,32,36,.65) 0%,rgba(30,32,36,.40) 55%,rgba(30,32,36,0) 100%);filter:blur(8px)}
