@@ -139,3 +139,6 @@ viewport.addEventListener('pointermove',e=>{
 function endTouch(e){if(!touches.delete(e.pointerId))return;pinch=null;pan=touches.size===1?[...touches.values()][0]:null;}
 for(const event of ['pointerup','pointercancel','lostpointercapture'])viewport.addEventListener(event,endTouch);
 dialog.addEventListener('close',()=>{touches.clear();pinch=null;pan=null;});
+
+/* Fond blanc uniquement dans la visionneuse mobile */
+mobileViewer.addEventListener('change',()=>{if(mobileViewer.matches&&background!=='blanc'){background='blanc';show();updateInfo();}});
