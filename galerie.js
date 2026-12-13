@@ -2,6 +2,7 @@ const root='https://pub-2916889a5e2b4feba86217bc09133622.r2.dev/Galerie/';
 const gallery=document.querySelector('#gallery'), dialog=document.querySelector('dialog'), image=document.querySelector('#large-image'), viewport=dialog.querySelector('.viewport');
 const variants=[['Micro activé','DualSense-Micro-actif'],['Micro coupé','- DualSense-Micro-coupe']];
 let variant=0, full=false, background='blanc';
+const mobileViewer=matchMedia('(max-width:700px)');
 const url=(file)=>root+encodeURIComponent(variants[variant][1])+'/'+file;
 const card=document.createElement('article');card.className='card';card.innerHTML='<button class="card-preview" aria-label="Agrandir la DualSense"><img alt="Manette DualSense" width="3840" height="2160"></button><div class="card-details"><p class="edition">Collection 01 · Gaming</p><h3>Manette DualSense</h3><div class="downloads"><select aria-label="État du micro"><option value="0">Micro activé</option><option value="1">Micro coupé</option></select><button class="download" type="button">Explorer l’œuvre</button></div></div>';gallery.append(card);
 document.querySelector('#empty-gallery').hidden=true;
@@ -11,7 +12,7 @@ function refresh(){fallback(preview,'apercu-4k-blanc.webp');if(dialog.open)show(
 card.querySelector('select').onchange=e=>{variant=Number(e.target.value);refresh();};
 const controls=document.querySelector('#viewer-download');controls.innerHTML='<div class="downloads"><select aria-label="Micro"><option value="0">Micro activé</option><option value="1">Micro coupé</option></select><select aria-label="Fond"><option value="blanc">Fond blanc</option><option value="transparent">Fond transparent</option></select></div>';
 const [micro,fond]=controls.querySelectorAll('select');
-function show(){micro.value=variant;fond.value=background;const file=background+'.png';fallback(image,full?file:'apercu-4k-'+background+'.webp');document.querySelector('#planche-title').textContent='Manette DualSense · '+variants[variant][0];}
+function show(){micro.value=variant;fond.value=background;const file=background+'.png';fallback(image,full&&!mobileViewer.matches?file:'apercu-4k-'+background+'.webp');document.querySelector('#planche-title').textContent='Manette DualSense · '+variants[variant][0];}
 micro.onchange=()=>{variant=Number(micro.value);card.querySelector('select').value=variant;refresh();};fond.onchange=()=>{background=fond.value;show();};
 function open(){full=false;background='blanc';viewport.classList.remove('zoomed');document.querySelector('#zoom').setAttribute('aria-pressed','false');dialog.showModal();show();}
 card.querySelector('button').onclick=open;card.querySelector('.download').onclick=open;
@@ -45,13 +46,13 @@ dialog.addEventListener('close',()=>{stopDrag();outsideDown=false;});
 /* Pearl viewer controls */
 let scale=1;
 const info=document.createElement('span');info.className='image-info';document.querySelector('.viewer-controls').prepend(info);
-function updateInfo(){info.textContent='7680 × 4320 px · PNG · '+(background==='transparent'?'35,13':'30,9')+' Mo';}
+function updateInfo(){if(mobileViewer.matches){info.textContent='3840 × 2160 px · WebP · '+(variant?'860':'859')+' Ko';return;}info.textContent='7680 × 4320 px · PNG · '+(background==='transparent'?'35,13':'30,9')+' Mo';}
 image.addEventListener('load',updateInfo);
 function applyScale(next,x=viewport.clientWidth/2,y=viewport.clientHeight/2){
  const oldW=image.offsetWidth||1,oldH=image.offsetHeight||1;
  const rx=(viewport.scrollLeft+x)/oldW,ry=(viewport.scrollTop+y)/oldH;
- const was=full;const maxScale=Math.max(1,7680/((window.devicePixelRatio||1)*Math.max(1,viewport.clientWidth)));scale=Math.max(1,Math.min(maxScale,next));full=scale>1;
- viewport.classList.toggle('zoomed',full);image.style.width=full?Math.min(scale*viewport.clientWidth,7680/(window.devicePixelRatio||1))+'px':'';
+ const was=full;const maxScale=Math.max(1,(mobileViewer.matches?3840:7680)/((window.devicePixelRatio||1)*Math.max(1,viewport.clientWidth)));scale=Math.max(1,Math.min(maxScale,next));full=scale>1;
+ viewport.classList.toggle('zoomed',full);image.style.width=full?Math.min(scale*viewport.clientWidth,(mobileViewer.matches?3840:7680)/(window.devicePixelRatio||1))+'px':'';
  zoom.setAttribute('aria-pressed',String(full));zoom.textContent=full?'Réinitialiser':'Zoom HD';
  if(was!==full)show();
  if(full){viewport.scrollLeft=rx*image.offsetWidth-x;viewport.scrollTop=ry*image.offsetHeight-y;}else viewport.scrollTo(0,0);
@@ -116,7 +117,7 @@ dialog.addEventListener('click',async e=>{
 });
 
 /* Pincement et déplacement tactile, uniquement sur mobile */
-const mobileViewer=matchMedia('(max-width:700px)');
+
 const touches=new Map();
 let pinch=null,pan=null;
 function touchCenter(){const [a,b]=touches.values();return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)};}
@@ -141,4 +142,4 @@ for(const event of ['pointerup','pointercancel','lostpointercapture'])viewport.a
 dialog.addEventListener('close',()=>{touches.clear();pinch=null;pan=null;});
 
 /* Fond blanc uniquement dans la visionneuse mobile */
-mobileViewer.addEventListener('change',()=>{if(mobileViewer.matches&&background!=='blanc'){background='blanc';show();updateInfo();}});
+mobileViewer.addEventListener('change',()=>{if(mobileViewer.matches)background='blanc';if(dialog.open){applyScale(scale);show();updateInfo();}});
