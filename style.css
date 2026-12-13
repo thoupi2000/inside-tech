@@ -223,3 +223,5 @@ dialog .viewer-controls{gap:10px}
 
 /* Ne pas afficher le contour de focus automatique à l’ouverture tactile. */
 @media(max-width:700px) and (pointer:coarse){dialog .viewer-head form button:focus{outline:none}}
+
+@media(max-width:700px){#back-to-top{position:fixed;display:block;box-sizing:border-box;line-height:0}#back-to-top[hidden]{display:none}#back-to-top::before{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:20px;height:20px}}
