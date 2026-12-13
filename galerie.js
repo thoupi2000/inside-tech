@@ -98,7 +98,7 @@ saveOriginal.onclick=async()=>{
 };
 
 /* Maintenir la limite native lors des changements de taille ou de plein écran */
-new ResizeObserver(()=>{if(full&&dialog.open)applyScale(scale);}).observe(viewport);
+new ResizeObserver(()=>{if(full&&dialog.open&&!mobileViewer.matches)applyScale(scale);}).observe(viewport);
 window.addEventListener('resize',()=>{if(full&&dialog.open)applyScale(scale);});
 
 /* Cliquer dans la marge du plein écran revient à la visionneuse normale. */
@@ -190,22 +190,33 @@ viewport.addEventListener('pointerup',e=>{
 viewport.addEventListener('pointercancel',()=>{resetTap=null;lastResetTap=null;});
 dialog.addEventListener('close',()=>{resetTap=null;lastResetTap=null;});
 
-/* Transition visuelle du double tap, sans modifier le zoom tactile direct. */
-let tapAnimation=null;
-function animateTapZoom(next,x,y){
+/* Animation indépendante du défilement natif. */
+let tapAnimation=null,tapLayer=null;
+function clearTapAnimation(){
  if(tapAnimation)tapAnimation.cancel();
- const before=image.getBoundingClientRect(), vr=viewport.getBoundingClientRect();
+ tapAnimation=null;
+ if(tapLayer)tapLayer.remove();
+ tapLayer=null;image.style.visibility='';
+}
+function animateTapZoom(next,x,y){
+ clearTapAnimation();
+ const before=image.getBoundingClientRect(),vr=viewport.getBoundingClientRect();
  const rx=(vr.left+x-before.left)/before.width,ry=(vr.top+y-before.top)/before.height;
  applyScale(next,x,y);
- if(next>1){const b=image.getBoundingClientRect();viewport.scrollLeft+=b.left+rx*b.width-(vr.left+viewport.clientWidth/2);viewport.scrollTop+=b.top+ry*b.height-(vr.top+viewport.clientHeight/2);}
+ if(next>1){
+ const b=image.getBoundingClientRect();
+ viewport.scrollLeft+=b.left+rx*b.width-(vr.left+viewport.clientWidth/2);
+ viewport.scrollTop+=b.top+ry*b.height-(vr.top+viewport.clientHeight/2);
+ }
  const after=image.getBoundingClientRect();
  if(!after.width||!after.height||matchMedia('(prefers-reduced-motion: reduce)').matches||!image.animate)return;
- const sx=before.width/after.width,sy=before.height/after.height;
- const dx=before.left-after.left,dy=before.top-after.top;
- tapAnimation=image.animate([
- {transformOrigin:'0 0',transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')'},
- {transformOrigin:'0 0',transform:'none'}
- ],{duration:300,easing:'cubic-bezier(.22,.7,.25,1)'});
+ const layer=document.createElement('div');
+ Object.assign(layer.style,{position:'fixed',left:vr.left+'px',top:vr.top+'px',width:vr.width+'px',height:vr.height+'px',overflow:'hidden',pointerEvents:'none',zIndex:'5',background:'#fff'});
+ const clone=image.cloneNode(false);clone.removeAttribute('id');
+ Object.assign(clone.style,{position:'absolute',left:(after.left-vr.left)+'px',top:(after.top-vr.top)+'px',width:after.width+'px',height:after.height+'px',maxWidth:'none',maxHeight:'none',margin:'0',visibility:'visible'});
+ layer.append(clone);dialog.append(layer);tapLayer=layer;image.style.visibility='hidden';
+ const anim=clone.animate([{transformOrigin:'0 0',transform:'translate('+(before.left-after.left)+'px,'+(before.top-after.top)+'px) scale('+before.width/after.width+','+before.height/after.height+')'},{transformOrigin:'0 0',transform:'none'}],{duration:300,easing:'cubic-bezier(.22,.7,.25,1)'});
+ tapAnimation=anim;anim.onfinish=()=>{if(tapAnimation===anim)clearTapAnimation();};
 }
-viewport.addEventListener('pointerdown',()=>{if(tapAnimation){tapAnimation.cancel();tapAnimation=null;}},true);
-dialog.addEventListener('close',()=>{if(tapAnimation){tapAnimation.cancel();tapAnimation=null;}});
+viewport.addEventListener('pointerdown',clearTapAnimation,true);
+dialog.addEventListener('close',clearTapAnimation);
