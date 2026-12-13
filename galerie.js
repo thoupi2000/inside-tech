@@ -146,3 +146,24 @@ dialog.addEventListener('close',()=>{touches.clear();pinch=null;pan=null;});
 
 /* Fond blanc uniquement dans la visionneuse mobile */
 mobileViewer.addEventListener('change',()=>{if(mobileViewer.matches)background='blanc';if(dialog.open){applyScale(scale);show();updateInfo();}});
+
+/* Un tap dans la marge ferme la visionneuse mobile, jamais un glissement. */
+let closeTap=null;
+function inImageMargin(e){
+ const b=image.getBoundingClientRect();
+ return e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom;
+}
+viewport.addEventListener('pointerdown',e=>{
+ if(!mobileViewer.matches)return;
+ if(closeTap||!e.isPrimary){closeTap=null;return;}
+ if(e.button===0&&inImageMargin(e))closeTap={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now()};
+},true);
+viewport.addEventListener('pointermove',e=>{
+ if(closeTap&&e.pointerId===closeTap.id&&Math.hypot(e.clientX-closeTap.x,e.clientY-closeTap.y)>8)closeTap=null;
+},true);
+viewport.addEventListener('pointerup',e=>{
+ const tap=closeTap;closeTap=null;
+ if(tap&&tap.id===e.pointerId&&performance.now()-tap.t<450&&inImageMargin(e)&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<=8)dialog.close();
+},true);
+viewport.addEventListener('pointercancel',()=>{closeTap=null;});
+dialog.addEventListener('close',()=>{closeTap=null;});
