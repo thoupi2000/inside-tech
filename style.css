@@ -157,3 +157,7 @@ dialog .viewer-controls{gap:10px}
 #gallery .card-preview img{background:transparent;border-radius:0}
 #gallery .card-preview:hover{box-shadow:none;transform:translateY(-3px)}
 @media(prefers-reduced-motion:reduce){#gallery .card-preview:hover{transform:none}}
+
+/* Respiration entre le titre et les œuvres */
+#collection .section-head{margin-bottom:76px}
+@media(max-width:700px){#collection .section-head{margin-bottom:48px}}
