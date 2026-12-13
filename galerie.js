@@ -50,12 +50,15 @@ function updateInfo(){if(mobileViewer.matches){info.textContent='3840 × 2160 px
 image.addEventListener('load',updateInfo);
 function applyScale(next,x=viewport.clientWidth/2,y=viewport.clientHeight/2){
  const oldW=image.offsetWidth||1,oldH=image.offsetHeight||1;
- const rx=(viewport.scrollLeft+x)/oldW,ry=(viewport.scrollTop+y)/oldH;
+ const vr=viewport.getBoundingClientRect(),ir=image.getBoundingClientRect();
+ const rx=mobileViewer.matches?(vr.left+x-ir.left)/oldW:(viewport.scrollLeft+x)/oldW,ry=mobileViewer.matches?(vr.top+y-ir.top)/oldH:(viewport.scrollTop+y)/oldH;
  const was=full;const maxScale=Math.max(1,(mobileViewer.matches?3840:7680)/((window.devicePixelRatio||1)*Math.max(1,viewport.clientWidth)));scale=Math.max(1,Math.min(maxScale,next));full=scale>1;
  viewport.classList.toggle('zoomed',full);image.style.width=full?Math.min(scale*viewport.clientWidth,(mobileViewer.matches?3840:7680)/(window.devicePixelRatio||1))+'px':'';
  zoom.setAttribute('aria-pressed',String(full));zoom.textContent=full?'Réinitialiser':'Zoom HD';
  if(was!==full)show();
- if(full){viewport.scrollLeft=rx*image.offsetWidth-x;viewport.scrollTop=ry*image.offsetHeight-y;}else viewport.scrollTo(0,0);
+ const pad=mobileViewer.matches&&full?viewport.clientHeight/2:0;
+ viewport.style.paddingBlock=pad?pad+'px':'';
+ if(full){viewport.scrollLeft=rx*image.offsetWidth-x;viewport.scrollTop=pad+ry*image.offsetHeight-y;}else viewport.scrollTo(0,0);
 }
 zoom.onclick=()=>applyScale(full?1:2);
 viewport.addEventListener('wheel',e=>{e.preventDefault();const r=viewport.getBoundingClientRect();applyScale(scale*(e.deltaY<0?1.18:1/1.18),e.clientX-r.left,e.clientY-r.top);},{passive:false});
@@ -69,7 +72,7 @@ fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullsc
 function syncFullscreen(){fs.hidden=document.fullscreenElement===dialog||dialog.classList.contains('expanded');fs.style.display=fs.hidden?'none':'';}
 document.addEventListener('fullscreenchange',syncFullscreen);
 dialog.querySelector('.viewer-head form').addEventListener('submit',async e=>{if(document.fullscreenElement===dialog||dialog.classList.contains('expanded')){e.preventDefault();dialog.classList.remove('expanded');if(document.fullscreenElement===dialog)await document.exitFullscreen();syncFullscreen();}});
-dialog.addEventListener('close',()=>{scale=1;image.style.width='';zoom.textContent='Zoom HD';dialog.classList.remove('expanded');if(document.fullscreenElement===dialog)document.exitFullscreen().catch(()=>{});});
+dialog.addEventListener('close',()=>{scale=1;viewport.style.paddingBlock='';image.style.width='';zoom.textContent='Zoom HD';dialog.classList.remove('expanded');if(document.fullscreenElement===dialog)document.exitFullscreen().catch(()=>{});});
 
 /* Éviter l’enregistrement accidentel en plein écran */
 document.addEventListener('contextmenu',e=>e.preventDefault(),{capture:true});
