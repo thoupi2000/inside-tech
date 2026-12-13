@@ -183,7 +183,7 @@ viewport.addEventListener('pointerup',e=>{
  if(!p||p.id!==e.pointerId||performance.now()-p.t>300||Math.hypot(e.clientX-p.x,e.clientY-p.y)>10||inImageMargin(e)){lastResetTap=null;return;}
  const now=performance.now();
  if(lastResetTap&&now-lastResetTap.t<350&&Math.hypot(e.clientX-lastResetTap.x,e.clientY-lastResetTap.y)<35){
- lastResetTap=null;const rect=viewport.getBoundingClientRect();animateTapZoom(full?1:3,e.clientX-rect.left,e.clientY-rect.top);return;
+ lastResetTap=null;const rect=viewport.getBoundingClientRect();animateTapZoom(full?1:Math.max(1,7680/((window.devicePixelRatio||1)*Math.max(1,viewport.clientWidth))),e.clientX-rect.left,e.clientY-rect.top);return;
  }
  lastResetTap={x:e.clientX,y:e.clientY,t:now};
 },true);
