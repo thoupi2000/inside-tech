@@ -167,3 +167,25 @@ viewport.addEventListener('pointerup',e=>{
 },true);
 viewport.addEventListener('pointercancel',()=>{closeTap=null;});
 dialog.addEventListener('close',()=>{closeTap=null;});
+
+/* Double tap tactile : retour à la vue originale. */
+let resetTap=null,lastResetTap=null;
+viewport.addEventListener('pointerdown',e=>{
+ if(!mobileViewer.matches||e.pointerType!=='touch')return;
+ if(!e.isPrimary||touches.size>1){resetTap=null;lastResetTap=null;return;}
+ resetTap=!inImageMargin(e)?{id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now()}:null;
+},true);
+viewport.addEventListener('pointermove',e=>{
+ if(resetTap&&e.pointerId===resetTap.id&&Math.hypot(e.clientX-resetTap.x,e.clientY-resetTap.y)>10){resetTap=null;lastResetTap=null;}
+},true);
+viewport.addEventListener('pointerup',e=>{
+ const p=resetTap;resetTap=null;
+ if(!p||p.id!==e.pointerId||performance.now()-p.t>300||Math.hypot(e.clientX-p.x,e.clientY-p.y)>10||inImageMargin(e)){lastResetTap=null;return;}
+ const now=performance.now();
+ if(full&&lastResetTap&&now-lastResetTap.t<350&&Math.hypot(e.clientX-lastResetTap.x,e.clientY-lastResetTap.y)<35){
+ lastResetTap=null;applyScale(1);return;
+ }
+ lastResetTap={x:e.clientX,y:e.clientY,t:now};
+},true);
+viewport.addEventListener('pointercancel',()=>{resetTap=null;lastResetTap=null;});
+dialog.addEventListener('close',()=>{resetTap=null;lastResetTap=null;});
