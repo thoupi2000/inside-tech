@@ -236,3 +236,12 @@ dialog .viewer-controls{gap:10px}
  .hero > .intro + div{position:absolute;top:18px;right:22px;min-height:0!important;width:44px;height:44px;background:none!important;box-shadow:none!important;border-radius:0!important}
  .hero > .intro + div span{font-size:38px!important;line-height:1}
 }
+
+/* Mobile : isoler les commandes du défilement et de la couche animée. */
+@media(max-width:700px){
+ dialog[open]{grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+ dialog .viewer-head{grid-row:1;grid-column:1}
+ dialog .viewport{grid-row:2;grid-column:1;min-height:0;min-width:0;box-sizing:border-box;contain:size layout}
+ dialog .viewer-controls{grid-row:3;grid-column:1;min-width:0;position:relative;inset:auto!important;z-index:10;opacity:1!important;visibility:visible!important;pointer-events:auto!important;background:#fff;overflow:visible}
+ dialog .viewer-head{position:relative;inset:auto!important;z-index:10;opacity:1!important;pointer-events:auto!important}
+}
