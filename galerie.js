@@ -96,3 +96,21 @@ saveOriginal.onclick=async()=>{
 /* Maintenir la limite native lors des changements de taille ou de plein écran */
 new ResizeObserver(()=>{if(full&&dialog.open)applyScale(scale);}).observe(viewport);
 window.addEventListener('resize',()=>{if(full&&dialog.open)applyScale(scale);});
+
+/* Cliquer dans la marge du plein écran revient à la visionneuse normale. */
+let marginDown=false;
+function fullscreenMargin(e){
+ if(document.fullscreenElement!==dialog&&!dialog.classList.contains('expanded'))return false;
+ if(e.target!==viewport&&e.target!==dialog)return false;
+ const r=image.getBoundingClientRect();
+ return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;
+}
+dialog.addEventListener('pointerdown',e=>{marginDown=e.button===0&&fullscreenMargin(e);});
+dialog.addEventListener('pointercancel',()=>{marginDown=false;});
+dialog.addEventListener('click',async e=>{
+ const leave=marginDown&&fullscreenMargin(e);marginDown=false;
+ if(!leave)return;
+ dialog.classList.remove('expanded');
+ if(document.fullscreenElement===dialog)await document.exitFullscreen();
+ syncFullscreen();
+});
