@@ -18,3 +18,26 @@ card.querySelector('button').onclick=open;card.querySelector('.download').onclic
 for(const id of ['prev','next'])document.querySelector('#'+id).hidden=true;
 const zoom=document.querySelector('#zoom');zoom.textContent='Haute définition / Zoom';zoom.onclick=()=>{full=!full;viewport.classList.toggle('zoomed',full);zoom.setAttribute('aria-pressed',String(full));show();if(!full)viewport.scrollTo(0,0);};
 refresh();
+
+/* Déplacement à la souris et fermeture hors visionneuse */
+let drag=null;
+image.draggable=false;
+viewport.addEventListener('pointerdown',e=>{
+ if(!full||e.button!==0||e.target!==image)return;
+ e.preventDefault();
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};
+ viewport.setPointerCapture(e.pointerId);
+ image.style.cursor='grabbing';
+});
+viewport.addEventListener('pointermove',e=>{
+ if(!drag||drag.id!==e.pointerId)return;
+ viewport.scrollLeft=drag.left+drag.x-e.clientX;
+ viewport.scrollTop=drag.top+drag.y-e.clientY;
+});
+function stopDrag(){drag=null;image.style.cursor='';}
+for(const event of ['pointerup','pointercancel','lostpointercapture'])viewport.addEventListener(event,stopDrag);
+let outsideDown=false;
+function outside(e){const r=dialog.getBoundingClientRect();return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;}
+dialog.addEventListener('pointerdown',e=>{outsideDown=e.target===dialog&&outside(e);});
+dialog.addEventListener('click',e=>{if(outsideDown&&e.target===dialog&&outside(e))dialog.close();outsideDown=false;});
+dialog.addEventListener('close',()=>{stopDrag();outsideDown=false;});
