@@ -182,5 +182,5 @@ dialog .viewer-controls{gap:10px}
 #gallery .card-details .downloads{justify-content:center}
 
 /* Léger décalage des légendes et commandes vers la gauche */
-#gallery .card-details{position:relative;left:-12px}
-@media(max-width:700px){#gallery .card-details{left:-6px}}
+#gallery .card{position:relative;left:-12px}
+@media(max-width:700px){#gallery .card{left:-6px}}
