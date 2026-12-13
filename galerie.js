@@ -3,15 +3,15 @@ const gallery=document.querySelector('#gallery'), dialog=document.querySelector(
 const variants=[['Micro activé','DualSense-Micro-actif'],['Micro coupé','- DualSense-Micro-coupe']];
 let variant=0, full=false, background='blanc';
 const url=(file)=>root+encodeURIComponent(variants[variant][1])+'/'+file;
-const card=document.createElement('article');card.className='card';card.innerHTML='<button class="card-preview" aria-label="Agrandir la DualSense"><img alt="Manette DualSense" width="2560" height="1440"></button><div class="card-details"><p class="edition">Collection 01 · Gaming</p><h3>Manette DualSense</h3><div class="downloads"><select aria-label="État du micro"><option value="0">Micro activé</option><option value="1">Micro coupé</option></select><button class="download" type="button">Explorer l’œuvre</button></div></div>';gallery.append(card);
+const card=document.createElement('article');card.className='card';card.innerHTML='<button class="card-preview" aria-label="Agrandir la DualSense"><img alt="Manette DualSense" width="3840" height="2160"></button><div class="card-details"><p class="edition">Collection 01 · Gaming</p><h3>Manette DualSense</h3><div class="downloads"><select aria-label="État du micro"><option value="0">Micro activé</option><option value="1">Micro coupé</option></select><button class="download" type="button">Explorer l’œuvre</button></div></div>';gallery.append(card);
 document.querySelector('#empty-gallery').hidden=true;
 const preview=card.querySelector('img');
 function fallback(img,file){if(img.getAttribute('src')===url(file))return;img.onerror=()=>{img.onerror=null;if(variant===1)img.src=root+'DualSense-Micro-coupe/'+file;};img.src=url(file);}
-function refresh(){fallback(preview,'apercu-qhd.webp');if(dialog.open)show();}
+function refresh(){fallback(preview,'apercu-4k-blanc.webp');if(dialog.open)show();}
 card.querySelector('select').onchange=e=>{variant=Number(e.target.value);refresh();};
 const controls=document.querySelector('#viewer-download');controls.innerHTML='<div class="downloads"><select aria-label="Micro"><option value="0">Micro activé</option><option value="1">Micro coupé</option></select><select aria-label="Fond"><option value="blanc">Fond blanc</option><option value="transparent">Fond transparent</option></select></div>';
 const [micro,fond]=controls.querySelectorAll('select');
-function show(){micro.value=variant;fond.value=background;const file=background+'.png';fallback(image,full||background==='transparent'?file:'apercu-qhd.webp');document.querySelector('#planche-title').textContent='Manette DualSense · '+variants[variant][0];}
+function show(){micro.value=variant;fond.value=background;const file=background+'.png';fallback(image,full?file:'apercu-4k-'+background+'.webp');document.querySelector('#planche-title').textContent='Manette DualSense · '+variants[variant][0];}
 micro.onchange=()=>{variant=Number(micro.value);card.querySelector('select').value=variant;refresh();};fond.onchange=()=>{background=fond.value;show();};
 function open(){full=false;background='blanc';viewport.classList.remove('zoomed');document.querySelector('#zoom').setAttribute('aria-pressed','false');dialog.showModal();show();}
 card.querySelector('button').onclick=open;card.querySelector('.download').onclick=open;
@@ -45,7 +45,7 @@ dialog.addEventListener('close',()=>{stopDrag();outsideDown=false;});
 /* Pearl viewer controls */
 let scale=1;
 const info=document.createElement('span');info.className='image-info';document.querySelector('.viewer-controls').prepend(info);
-function updateInfo(){info.textContent=full||background==='transparent'?(image.naturalWidth+' × '+image.naturalHeight+' px · PNG · '+(background==='transparent'?'35,13':'30,9')+' Mo'):'2560 × 1440 px · WebP · '+(variant?'364':'363')+' Ko';}
+function updateInfo(){info.textContent=full?(image.naturalWidth+' × '+image.naturalHeight+' px · PNG · '+(background==='transparent'?'35,13':'30,9')+' Mo'):image.naturalWidth+' × '+image.naturalHeight+' px · WebP · '+(background==='transparent'?(variant?'942':'941'):(variant?'860':'859'))+' Ko';}
 image.addEventListener('load',updateInfo);
 function applyScale(next,x=viewport.clientWidth/2,y=viewport.clientHeight/2){
  const oldW=image.offsetWidth||1,oldH=image.offsetHeight||1;
