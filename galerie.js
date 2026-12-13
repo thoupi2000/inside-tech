@@ -275,7 +275,7 @@ function downloadControls(planche, onFormat = () => {}, initialValue) {
   if (initialValue && [...select.options].some(o => o.value === initialValue)) select.value = initialValue;
   const link = document.createElement('a');
   link.className = 'download';
-  link.textContent = 'Télécharger le fond d’écran';
+  link.textContent = 'Télécharger l’image';
   const original = remoteMasters[planche.id] || remotePanoramas[planche.id];
   link.href = original;
   function selectedFormat() {
