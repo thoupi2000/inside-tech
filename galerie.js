@@ -52,8 +52,8 @@ function applyScale(next,x=viewport.clientWidth/2,y=viewport.clientHeight/2){
  const oldW=image.offsetWidth||1,oldH=image.offsetHeight||1;
  const vr=viewport.getBoundingClientRect(),ir=image.getBoundingClientRect();
  const rx=mobileViewer.matches?(vr.left+x-ir.left)/oldW:(viewport.scrollLeft+x)/oldW,ry=mobileViewer.matches?(vr.top+y-ir.top)/oldH:(viewport.scrollTop+y)/oldH;
- const was=full;const maxScale=Math.max(1,(mobileViewer.matches?6528:7680)/((window.devicePixelRatio||1)*Math.max(1,viewport.clientWidth)));scale=Math.max(1,Math.min(maxScale,next));full=scale>1;
- viewport.classList.toggle('zoomed',full);image.style.width=full?Math.min(scale*viewport.clientWidth,(mobileViewer.matches?6528:7680)/(window.devicePixelRatio||1))+'px':'';
+ const was=full;const maxScale=Math.max(1,(mobileViewer.matches?7680:7680)/((window.devicePixelRatio||1)*Math.max(1,viewport.clientWidth)));scale=Math.max(1,Math.min(maxScale,next));full=scale>1;
+ viewport.classList.toggle('zoomed',full);image.style.width=full?Math.min(scale*viewport.clientWidth,(mobileViewer.matches?7680:7680)/(window.devicePixelRatio||1))+'px':'';
  zoom.setAttribute('aria-pressed',String(full));zoom.textContent=full?'Réinitialiser':'Zoom HD';
  if(was!==full)show();
  const pad=mobileViewer.matches&&full?viewport.clientHeight/2:0;
