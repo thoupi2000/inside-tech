@@ -166,3 +166,5 @@ dialog .viewer-controls{gap:10px}
 #gallery .card-preview{position:relative;isolation:isolate}
 #gallery .card-preview::before{content:"";position:absolute;z-index:-1;left:12%;right:12%;bottom:-12px;height:30px;background:radial-gradient(ellipse at center,rgba(49,180,123,.32),rgba(49,180,123,0) 72%);filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .25s ease}
 #gallery .card-preview:hover::before,#gallery .card-preview:focus-visible::before{opacity:1}
+
+#gallery .card-preview::before{left:10%;right:10%;background:radial-gradient(ellipse at center,rgba(49,180,123,.32) 0%,rgba(49,180,123,.26) 65%,rgba(49,180,123,0) 100%)}
