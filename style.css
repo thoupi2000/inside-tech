@@ -220,3 +220,6 @@ dialog .viewer-controls{gap:10px}
 
 /* Mobile : zoom exclusivement tactile */
 @media(max-width:700px){dialog .viewer-controls #zoom{display:none}}
+
+/* Ne pas afficher le contour de focus automatique à l’ouverture tactile. */
+@media(max-width:700px) and (pointer:coarse){dialog .viewer-head form button:focus{outline:none}}
