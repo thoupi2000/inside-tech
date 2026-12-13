@@ -9,9 +9,9 @@ const preview=card.querySelector('img');
 function fallback(img,file){img.onerror=()=>{img.onerror=null;if(variant===1)img.src=root+'DualSense-Micro-coupe/'+file;};img.src=url(file);}
 function refresh(){fallback(preview,'apercu-qhd.webp');if(dialog.open)show();}
 card.querySelector('select').onchange=e=>{variant=Number(e.target.value);refresh();};
-const controls=document.querySelector('#viewer-download');controls.innerHTML='<div class="downloads"><select aria-label="Micro"><option value="0">Micro activé</option><option value="1">Micro coupé</option></select><select aria-label="Fond"><option value="blanc">Fond blanc</option><option value="transparent">Fond transparent</option></select><a class="download" target="_blank" rel="noopener">PNG original</a></div>';
-const [micro,fond]=controls.querySelectorAll('select');const link=controls.querySelector('a');
-function show(){micro.value=variant;fond.value=background;const file=background+'.png';link.href=url(file);link.download='DualSense-'+variants[variant][1]+'-'+file;fallback(image,full||background==='transparent'?file:'apercu-qhd.webp');document.querySelector('#planche-title').textContent='Manette DualSense · '+variants[variant][0];}
+const controls=document.querySelector('#viewer-download');controls.innerHTML='<div class="downloads"><select aria-label="Micro"><option value="0">Micro activé</option><option value="1">Micro coupé</option></select><select aria-label="Fond"><option value="blanc">Fond blanc</option><option value="transparent">Fond transparent</option></select></div>';
+const [micro,fond]=controls.querySelectorAll('select');
+function show(){micro.value=variant;fond.value=background;const file=background+'.png';fallback(image,full||background==='transparent'?file:'apercu-qhd.webp');document.querySelector('#planche-title').textContent='Manette DualSense · '+variants[variant][0];}
 micro.onchange=()=>{variant=Number(micro.value);card.querySelector('select').value=variant;refresh();};fond.onchange=()=>{background=fond.value;show();};
 function open(){full=false;background='blanc';viewport.classList.remove('zoomed');document.querySelector('#zoom').setAttribute('aria-pressed','false');dialog.showModal();show();}
 card.querySelector('button').onclick=open;card.querySelector('.download').onclick=open;
