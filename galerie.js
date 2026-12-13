@@ -71,7 +71,7 @@ dialog.querySelector('.viewer-head form').addEventListener('submit',async e=>{if
 dialog.addEventListener('close',()=>{scale=1;image.style.width='';zoom.textContent='Zoom HD';dialog.classList.remove('expanded');if(document.fullscreenElement===dialog)document.exitFullscreen().catch(()=>{});});
 
 /* Éviter l’enregistrement accidentel en plein écran */
-dialog.addEventListener('contextmenu',e=>{if(document.fullscreenElement===dialog||dialog.classList.contains('expanded'))e.preventDefault();});
+document.addEventListener('contextmenu',e=>e.preventDefault(),{capture:true});
 
 /* Téléchargement du PNG original, indépendamment du zoom */
 const saveOriginal=document.createElement('button');
