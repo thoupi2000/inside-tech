@@ -215,7 +215,7 @@ function animateTapZoom(next,x,y){
  const clone=image.cloneNode(false);clone.removeAttribute('id');
  Object.assign(clone.style,{position:'absolute',left:(after.left-vr.left)+'px',top:(after.top-vr.top)+'px',width:after.width+'px',height:after.height+'px',maxWidth:'none',maxHeight:'none',margin:'0',visibility:'visible'});
  layer.append(clone);dialog.append(layer);tapLayer=layer;image.style.visibility='hidden';
- const anim=clone.animate([{transformOrigin:'0 0',transform:'translate('+(before.left-after.left)+'px,'+(before.top-after.top)+'px) scale('+before.width/after.width+','+before.height/after.height+')'},{transformOrigin:'0 0',transform:'none'}],{duration:300,easing:'cubic-bezier(.22,.7,.25,1)'});
+ const anim=clone.animate([{transformOrigin:'0 0',transform:'translate('+(before.left-after.left)+'px,'+(before.top-after.top)+'px) scale('+before.width/after.width+','+before.height/after.height+')'},{transformOrigin:'0 0',transform:'none'}],{duration:500,easing:'cubic-bezier(.4,0,.2,1)'});
  tapAnimation=anim;anim.onfinish=()=>{if(tapAnimation===anim)clearTapAnimation();};
 }
 viewport.addEventListener('pointerdown',clearTapAnimation,true);
