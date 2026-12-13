@@ -45,7 +45,7 @@ dialog.addEventListener('close',()=>{stopDrag();outsideDown=false;});
 /* Pearl viewer controls */
 let scale=1;
 const info=document.createElement('span');info.className='image-info';document.querySelector('.viewer-controls').prepend(info);
-function updateInfo(){info.textContent=full?(image.naturalWidth+' × '+image.naturalHeight+' px · PNG · '+(background==='transparent'?'35,13':'30,9')+' Mo'):image.naturalWidth+' × '+image.naturalHeight+' px · WebP · '+(background==='transparent'?(variant?'942':'941'):(variant?'860':'859'))+' Ko';}
+function updateInfo(){info.textContent='7680 × 4320 px · PNG · '+(background==='transparent'?'35,13':'30,9')+' Mo';}
 image.addEventListener('load',updateInfo);
 function applyScale(next,x=viewport.clientWidth/2,y=viewport.clientHeight/2){
  const oldW=image.offsetWidth||1,oldH=image.offsetHeight||1;
