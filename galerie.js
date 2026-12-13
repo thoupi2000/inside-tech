@@ -75,8 +75,8 @@ dialog.addEventListener('contextmenu',e=>{if(document.fullscreenElement===dialog
 
 /* Téléchargement du PNG original, indépendamment du zoom */
 const saveOriginal=document.createElement('button');
-saveOriginal.type='button';saveOriginal.className='download';saveOriginal.textContent='Télécharger en 8K';
-controls.append(saveOriginal);
+saveOriginal.type='button';saveOriginal.className='download';saveOriginal.textContent='Télécharger';
+controls.querySelector('.downloads').append(saveOriginal);
 saveOriginal.onclick=async()=>{
  const v=variant,b=background,file=b+'.png',source=url(file);
  saveOriginal.disabled=true;saveOriginal.textContent='Téléchargement…';
@@ -90,5 +90,5 @@ saveOriginal.onclick=async()=>{
   a.href=objectURL;a.download='DualSense-Micro-'+(v?'coupe':'actif')+'-'+b+'-8K.png';
   dialog.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(objectURL),60000);
  }catch(e){alert('Le téléchargement du PNG a échoué. Réessaie dans un instant.');}
- finally{saveOriginal.disabled=false;saveOriginal.textContent='Télécharger en 8K';}
+ finally{saveOriginal.disabled=false;saveOriginal.textContent='Télécharger';}
 };
