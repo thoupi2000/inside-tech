@@ -74,6 +74,9 @@ try {
   console.warn('Catalogue Cloudflare : utilisation du catalogue local.', error);
 }
 
+// Publication explicite : seules les œuvres validées sont affichées.
+const publishedIds = new Set([]);
+for (let i = planches.length - 1; i >= 0; i--) if (!publishedIds.has(planches[i].id)) planches.splice(i, 1);
 planches.sort((a, b) => (uploadDates.get(b.id) || 0) - (uploadDates.get(a.id) || 0));
 
 const gallery = document.querySelector('#gallery');
@@ -373,6 +376,8 @@ for (const planche of planches) {
 }
 
 function renderPage() {
+  const empty = document.querySelector('#empty-gallery');
+  if (empty) empty.hidden = visible.length > 0;
   const pageCount = Math.max(1, Math.ceil(visible.length / pageSize));
   const start = page * pageSize;
   const pageIds = new Set(visible.slice(start, start + pageSize).map(planche => planche.id));
@@ -450,6 +455,7 @@ async function adaptFrame(url, planche) {
 }
 
 function display(index, initialValue) {
+  if (!visible.length) return;
   current = (index + visible.length) % visible.length;
   const planche = visible[current];
   document.querySelector('#planche-title').textContent = planche.titre;
