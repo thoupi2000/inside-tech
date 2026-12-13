@@ -64,6 +64,8 @@ function buttonsFor(select){const group=document.createElement('div');group.clas
 function syncButtons(){for(const [s,g] of groups)Array.from(g.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(s.options[i].value===s.value)));}
 [card.querySelector('select'),micro,fond].forEach(buttonsFor);syncButtons();
 const fs=document.createElement('button');fs.type='button';fs.textContent='Plein écran';document.querySelector('.viewer-head').insertBefore(fs,document.querySelector('.viewer-head form'));
-fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await dialog.requestFullscreen();}catch(e){dialog.classList.toggle('expanded');}};
-document.addEventListener('fullscreenchange',()=>{fs.textContent=document.fullscreenElement?'Quitter le plein écran':'Plein écran';});
+fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await dialog.requestFullscreen();}catch(e){dialog.classList.toggle('expanded');syncFullscreen();}};
+function syncFullscreen(){fs.hidden=document.fullscreenElement===dialog||dialog.classList.contains('expanded');fs.style.display=fs.hidden?'none':'';}
+document.addEventListener('fullscreenchange',syncFullscreen);
+dialog.querySelector('.viewer-head form').addEventListener('submit',async e=>{if(document.fullscreenElement===dialog||dialog.classList.contains('expanded')){e.preventDefault();dialog.classList.remove('expanded');if(document.fullscreenElement===dialog)await document.exitFullscreen();syncFullscreen();}});
 dialog.addEventListener('close',()=>{scale=1;image.style.width='';zoom.textContent='Zoom HD';dialog.classList.remove('expanded');if(document.fullscreenElement===dialog)document.exitFullscreen().catch(()=>{});});
