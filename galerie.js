@@ -183,9 +183,27 @@ viewport.addEventListener('pointerup',e=>{
  if(!p||p.id!==e.pointerId||performance.now()-p.t>300||Math.hypot(e.clientX-p.x,e.clientY-p.y)>10||inImageMargin(e)){lastResetTap=null;return;}
  const now=performance.now();
  if(lastResetTap&&now-lastResetTap.t<350&&Math.hypot(e.clientX-lastResetTap.x,e.clientY-lastResetTap.y)<35){
- lastResetTap=null;const rect=viewport.getBoundingClientRect();applyScale(full?1:3,e.clientX-rect.left,e.clientY-rect.top);return;
+ lastResetTap=null;const rect=viewport.getBoundingClientRect();animateTapZoom(full?1:3,e.clientX-rect.left,e.clientY-rect.top);return;
  }
  lastResetTap={x:e.clientX,y:e.clientY,t:now};
 },true);
 viewport.addEventListener('pointercancel',()=>{resetTap=null;lastResetTap=null;});
 dialog.addEventListener('close',()=>{resetTap=null;lastResetTap=null;});
+
+/* Transition visuelle du double tap, sans modifier le zoom tactile direct. */
+let tapAnimation=null;
+function animateTapZoom(next,x,y){
+ if(tapAnimation)tapAnimation.cancel();
+ const before=image.getBoundingClientRect();
+ applyScale(next,x,y);
+ const after=image.getBoundingClientRect();
+ if(!after.width||!after.height||matchMedia('(prefers-reduced-motion: reduce)').matches||!image.animate)return;
+ const sx=before.width/after.width,sy=before.height/after.height;
+ const dx=before.left-after.left,dy=before.top-after.top;
+ tapAnimation=image.animate([
+ {transformOrigin:'0 0',transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')'},
+ {transformOrigin:'0 0',transform:'none'}
+ ],{duration:300,easing:'cubic-bezier(.22,.7,.25,1)'});
+}
+viewport.addEventListener('pointerdown',()=>{if(tapAnimation){tapAnimation.cancel();tapAnimation=null;}},true);
+dialog.addEventListener('close',()=>{if(tapAnimation){tapAnimation.cancel();tapAnimation=null;}});
