@@ -50,8 +50,8 @@ image.addEventListener('load',updateInfo);
 function applyScale(next,x=viewport.clientWidth/2,y=viewport.clientHeight/2){
  const oldW=image.offsetWidth||1,oldH=image.offsetHeight||1;
  const rx=(viewport.scrollLeft+x)/oldW,ry=(viewport.scrollTop+y)/oldH;
- const was=full;scale=Math.max(1,Math.min(8,next));full=scale>1;
- viewport.classList.toggle('zoomed',full);image.style.width=full?(scale*100)+'%':'';
+ const was=full;const maxScale=Math.max(1,7680/((window.devicePixelRatio||1)*Math.max(1,viewport.clientWidth)));scale=Math.max(1,Math.min(maxScale,next));full=scale>1;
+ viewport.classList.toggle('zoomed',full);image.style.width=full?Math.min(scale*viewport.clientWidth,7680/(window.devicePixelRatio||1))+'px':'';
  zoom.setAttribute('aria-pressed',String(full));zoom.textContent=full?'Réinitialiser':'Zoom HD';
  if(was!==full)show();
  if(full){viewport.scrollLeft=rx*image.offsetWidth-x;viewport.scrollTop=ry*image.offsetHeight-y;}else viewport.scrollTo(0,0);
@@ -92,3 +92,7 @@ saveOriginal.onclick=async()=>{
  }catch(e){alert('Le téléchargement du PNG a échoué. Réessaie dans un instant.');}
  finally{saveOriginal.disabled=false;saveOriginal.textContent='Télécharger';}
 };
+
+/* Maintenir la limite native lors des changements de taille ou de plein écran */
+new ResizeObserver(()=>{if(full&&dialog.open)applyScale(scale);}).observe(viewport);
+window.addEventListener('resize',()=>{if(full&&dialog.open)applyScale(scale);});
