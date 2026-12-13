@@ -69,3 +69,6 @@ function syncFullscreen(){fs.hidden=document.fullscreenElement===dialog||dialog.
 document.addEventListener('fullscreenchange',syncFullscreen);
 dialog.querySelector('.viewer-head form').addEventListener('submit',async e=>{if(document.fullscreenElement===dialog||dialog.classList.contains('expanded')){e.preventDefault();dialog.classList.remove('expanded');if(document.fullscreenElement===dialog)await document.exitFullscreen();syncFullscreen();}});
 dialog.addEventListener('close',()=>{scale=1;image.style.width='';zoom.textContent='Zoom HD';dialog.classList.remove('expanded');if(document.fullscreenElement===dialog)document.exitFullscreen().catch(()=>{});});
+
+/* Éviter l’enregistrement accidentel en plein écran */
+dialog.addEventListener('contextmenu',e=>{if(document.fullscreenElement===dialog||dialog.classList.contains('expanded'))e.preventDefault();});
