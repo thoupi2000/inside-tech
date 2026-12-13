@@ -147,3 +147,7 @@ dialog .viewer-head{gap:12px}dialog .viewer-head h2{margin-right:auto}
 dialog .viewport.zoomed img{max-width:none;max-height:none}
 dialog .viewer-controls{gap:10px}
 @media(max-width:700px){.image-info{width:100%}.pearl-options button{padding:7px 9px}dialog .viewer-head h2{font-size:16px}}
+
+/* Alignement du téléchargement avec les sélecteurs */
+#viewer-download .downloads{align-items:center}
+#viewer-download .download{align-self:center;white-space:nowrap;width:auto;margin:0;padding:10px 15px}
