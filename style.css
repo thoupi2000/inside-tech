@@ -180,3 +180,7 @@ dialog .viewer-controls{gap:10px}
 /* Centrer les légendes et commandes sous chaque œuvre */
 #gallery .card-details{text-align:center;padding-inline:0}
 #gallery .card-details .downloads{justify-content:center}
+
+/* Léger décalage des légendes et commandes vers la gauche */
+#gallery .card-details{position:relative;left:-12px}
+@media(max-width:700px){#gallery .card-details{left:-6px}}
