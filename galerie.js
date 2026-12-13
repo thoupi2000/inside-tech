@@ -72,3 +72,23 @@ dialog.addEventListener('close',()=>{scale=1;image.style.width='';zoom.textConte
 
 /* Éviter l’enregistrement accidentel en plein écran */
 dialog.addEventListener('contextmenu',e=>{if(document.fullscreenElement===dialog||dialog.classList.contains('expanded'))e.preventDefault();});
+
+/* Téléchargement du PNG original, indépendamment du zoom */
+const saveOriginal=document.createElement('button');
+saveOriginal.type='button';saveOriginal.className='download';saveOriginal.textContent='Télécharger en 8K';
+controls.append(saveOriginal);
+saveOriginal.onclick=async()=>{
+ const v=variant,b=background,file=b+'.png',source=url(file);
+ saveOriginal.disabled=true;saveOriginal.textContent='Téléchargement…';
+ try{
+  let response=await fetch(source);
+  if(!response.ok&&v===1)response=await fetch(root+'DualSense-Micro-coupe/'+file);
+  if(!response.ok)throw new Error('HTTP '+response.status);
+  const blob=await response.blob();
+  if(!blob.type.startsWith('image/png'))throw new Error('Format inattendu');
+  const objectURL=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=objectURL;a.download='DualSense-Micro-'+(v?'coupe':'actif')+'-'+b+'-8K.png';
+  dialog.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(objectURL),60000);
+ }catch(e){alert('Le téléchargement du PNG a échoué. Réessaie dans un instant.');}
+ finally{saveOriginal.disabled=false;saveOriginal.textContent='Télécharger en 8K';}
+};
