@@ -105,7 +105,7 @@ window.addEventListener('resize',()=>{if(full&&dialog.open)applyScale(scale);});
 let marginDown=false;
 function fullscreenMargin(e){
  if(document.fullscreenElement!==dialog&&!dialog.classList.contains('expanded'))return false;
- if(mobileViewer.matches||![viewport,dialog,image].includes(e.target))return false;
+ if(full||mobileViewer.matches||![viewport,dialog,image].includes(e.target))return false;
  return !desktopObject(e);
 }
 dialog.addEventListener('pointerdown',e=>{marginDown=e.button===0&&fullscreenMargin(e)?{x:e.clientX,y:e.clientY}:false;});
