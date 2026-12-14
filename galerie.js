@@ -153,19 +153,24 @@ function inImageMargin(e){
  const b=image.getBoundingClientRect();
  return e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom;
 }
-viewport.addEventListener('pointerdown',e=>{
+function closeZone(e){
+ const v=viewport.getBoundingClientRect();
+ if(e.clientX<v.left||e.clientX>v.right||e.clientY<v.top||e.clientY>v.bottom)return false;
+ return inImageMargin(e)||(!full&&e.target===viewport);
+}
+dialog.addEventListener('pointerdown',e=>{
  if(!mobileViewer.matches)return;
- if(closeTap||!e.isPrimary){closeTap=null;return;}
- if(e.button===0&&inImageMargin(e))closeTap={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now()};
+ if(!e.isPrimary||closeTap){closeTap=null;return;}
+ if(e.button===0&&closeZone(e))closeTap={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now()};
 },true);
-viewport.addEventListener('pointermove',e=>{
- if(closeTap&&e.pointerId===closeTap.id&&Math.hypot(e.clientX-closeTap.x,e.clientY-closeTap.y)>8)closeTap=null;
+dialog.addEventListener('pointermove',e=>{
+ if(closeTap&&e.pointerId===closeTap.id&&Math.hypot(e.clientX-closeTap.x,e.clientY-closeTap.y)>18)closeTap=null;
 },true);
-viewport.addEventListener('pointerup',e=>{
+dialog.addEventListener('pointerup',e=>{
  const tap=closeTap;closeTap=null;
- if(tap&&tap.id===e.pointerId&&performance.now()-tap.t<450&&inImageMargin(e)&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<=8)dialog.close();
+ if(tap&&tap.id===e.pointerId&&performance.now()-tap.t<700&&closeZone(e)&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<=18)dialog.close();
 },true);
-viewport.addEventListener('pointercancel',()=>{closeTap=null;});
+dialog.addEventListener('pointercancel',()=>{closeTap=null;},true);
 dialog.addEventListener('close',()=>{closeTap=null;});
 
 /* Double tap tactile : retour à la vue originale. */
