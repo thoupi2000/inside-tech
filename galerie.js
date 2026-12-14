@@ -151,7 +151,11 @@ mobileViewer.addEventListener('change',()=>{if(mobileViewer.matches)background='
 let closeTap=null;
 function inImageMargin(e){
  const b=image.getBoundingClientRect();
- return e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom;
+ if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)return true;
+ if(full||!mobileViewer.matches)return false;
+ const x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
+ // Marges internes du visuel DualSense, avec silhouette conservatrice.
+ return y<0.035||y>0.965||x<0.07||x>0.93;
 }
 function closeZone(e){
  const v=viewport.getBoundingClientRect();
