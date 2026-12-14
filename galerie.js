@@ -258,7 +258,7 @@ function desktopObject(e){
 }
 image.addEventListener('pointermove',e=>{
  if(mobileViewer.matches||e.pointerType==='touch'||drag)return;
- image.style.cursor=full?'zoom-out':(desktopObject(e)?'pointer':'default');
+ image.style.cursor=full?(desktopObject(e)?'grab':'zoom-out'):(desktopObject(e)?'pointer':'default');
 });
 image.addEventListener('pointerleave',()=>{if(!mobileViewer.matches&&!drag)image.style.cursor='';});
 let desktopTap=null;
