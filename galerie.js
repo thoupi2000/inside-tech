@@ -155,7 +155,7 @@ function inImageMargin(e){
  if(full||!mobileViewer.matches)return false;
  const x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
  // Marges internes du visuel DualSense, avec silhouette conservatrice.
- return y<0.035||y>0.965||x<0.07||x>0.93;
+ return y<0.055||y>0.945||x<0.07||x>0.93;
 }
 function closeZone(e){
  const v=viewport.getBoundingClientRect();
