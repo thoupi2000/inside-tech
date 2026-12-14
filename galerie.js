@@ -149,13 +149,27 @@ mobileViewer.addEventListener('change',()=>{if(mobileViewer.matches)background='
 
 /* Un tap dans la marge ferme la visionneuse mobile, jamais un glissement. */
 let closeTap=null;
+let silhouette=null;
+const maskImage=new Image();
+maskImage.crossOrigin='anonymous';
+maskImage.onload=()=>{
+ try{
+ const c=document.createElement('canvas');c.width=960;c.height=540;
+ const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(maskImage,0,0,c.width,c.height);
+ silhouette=ctx.getImageData(0,0,c.width,c.height);
+ }catch(e){silhouette=null;}
+};
+maskImage.src=root+'DualSense-Micro-actif/apercu-4k-transparent.webp';
 function inImageMargin(e){
  const b=image.getBoundingClientRect();
  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)return true;
- if(full||!mobileViewer.matches)return false;
- const x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
- // Marges internes du visuel DualSense, avec silhouette conservatrice.
- return y<0.035||y>0.86||x<0.07||x>0.93;
+ if(full||!mobileViewer.matches||!silhouette)return false;
+ const x=Math.floor((e.clientX-b.left)/b.width*silhouette.width),y=Math.floor((e.clientY-b.top)/b.height*silhouette.height);
+ for(let dy=-5;dy<=5;dy++)for(let dx=-5;dx<=5;dx++){
+ const px=x+dx,py=y+dy;
+ if(px>=0&&py>=0&&px<silhouette.width&&py<silhouette.height&&silhouette.data[(py*silhouette.width+px)*4+3]>35)return false;
+ }
+ return true;
 }
 function closeZone(e){
  const v=viewport.getBoundingClientRect();
