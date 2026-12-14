@@ -60,7 +60,13 @@ function applyScale(next,x=viewport.clientWidth/2,y=viewport.clientHeight/2){
  viewport.style.paddingBlock=pad?pad+'px':'';
  if(full){viewport.scrollLeft=rx*image.offsetWidth-x;viewport.scrollTop=pad+ry*image.offsetHeight-y;}else viewport.scrollTo(0,0);
 }
-zoom.onclick=()=>applyScale(full?1:Math.max(1,7680/((window.devicePixelRatio||1)*Math.max(1,viewport.clientWidth))));
+zoom.onclick=()=>{
+ if(full){applyScale(1);return;}
+ applyScale(Math.max(1,7680/((window.devicePixelRatio||1)*Math.max(1,viewport.clientWidth))));
+ const b=image.getBoundingClientRect(),v=viewport.getBoundingClientRect();
+ viewport.scrollLeft+=b.left+b.width/2-(v.left+viewport.clientWidth/2);
+ viewport.scrollTop+=b.top+b.height/2-(v.top+viewport.clientHeight/2);
+};
 viewport.addEventListener('wheel',e=>{e.preventDefault();const r=viewport.getBoundingClientRect();applyScale(scale*(e.deltaY<0?1.18:1/1.18),e.clientX-r.left,e.clientY-r.top);},{passive:false});
 const oldShow=show;show=function(){viewport.classList.toggle('checker',background==='transparent');oldShow();syncButtons();};
 const groups=[];
