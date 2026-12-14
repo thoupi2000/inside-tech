@@ -272,11 +272,9 @@ viewport.addEventListener('pointermove',e=>{
 viewport.addEventListener('pointerup',e=>{
  const p=desktopTap;desktopTap=null;
  if(!p||p.id!==e.pointerId||Math.hypot(e.clientX-p.x,e.clientY-p.y)>5)return;
- const rect=viewport.getBoundingClientRect(),b=image.getBoundingClientRect();
- const rx=(e.clientX-b.left)/b.width,ry=(e.clientY-b.top)/b.height;
+ const rect=viewport.getBoundingClientRect();
  const next=full?1:Math.max(1,7680/((window.devicePixelRatio||1)*Math.max(1,viewport.clientWidth)));
- applyScale(next,e.clientX-rect.left,e.clientY-rect.top);
- if(next>1){const a=image.getBoundingClientRect();viewport.scrollLeft+=a.left+rx*a.width-(rect.left+viewport.clientWidth/2);viewport.scrollTop+=a.top+ry*a.height-(rect.top+viewport.clientHeight/2);}
+ animateTapZoom(next,e.clientX-rect.left,e.clientY-rect.top);
 });
 viewport.addEventListener('pointercancel',()=>{desktopTap=null;});
 dialog.addEventListener('close',()=>{desktopTap=null;});
