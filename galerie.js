@@ -246,3 +246,24 @@ function animateTapZoom(next,x,y){
 }
 viewport.addEventListener('pointerdown',clearTapAnimation,true);
 dialog.addEventListener('close',clearTapAnimation);
+
+/* PC : clic sur l'image pour zoomer, sans confondre clic et déplacement. */
+let desktopTap=null;
+viewport.addEventListener('pointerdown',e=>{
+ if(mobileViewer.matches||e.pointerType==='touch'||e.button!==0||e.target!==image)return;
+ desktopTap={id:e.pointerId,x:e.clientX,y:e.clientY};
+},true);
+viewport.addEventListener('pointermove',e=>{
+ if(desktopTap&&desktopTap.id===e.pointerId&&Math.hypot(e.clientX-desktopTap.x,e.clientY-desktopTap.y)>5)desktopTap=null;
+},true);
+viewport.addEventListener('pointerup',e=>{
+ const p=desktopTap;desktopTap=null;
+ if(!p||p.id!==e.pointerId||Math.hypot(e.clientX-p.x,e.clientY-p.y)>5)return;
+ const rect=viewport.getBoundingClientRect(),b=image.getBoundingClientRect();
+ const rx=(e.clientX-b.left)/b.width,ry=(e.clientY-b.top)/b.height;
+ const next=full?1:Math.max(1,7680/((window.devicePixelRatio||1)*Math.max(1,viewport.clientWidth)));
+ applyScale(next,e.clientX-rect.left,e.clientY-rect.top);
+ if(next>1){const a=image.getBoundingClientRect();viewport.scrollLeft+=a.left+rx*a.width-(rect.left+viewport.clientWidth/2);viewport.scrollTop+=a.top+ry*a.height-(rect.top+viewport.clientHeight/2);}
+});
+viewport.addEventListener('pointercancel',()=>{desktopTap=null;});
+dialog.addEventListener('close',()=>{desktopTap=null;});
