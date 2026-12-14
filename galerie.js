@@ -60,7 +60,7 @@ function applyScale(next,x=viewport.clientWidth/2,y=viewport.clientHeight/2){
  viewport.style.paddingBlock=pad?pad+'px':'';
  if(full){viewport.scrollLeft=rx*image.offsetWidth-x;viewport.scrollTop=pad+ry*image.offsetHeight-y;}else viewport.scrollTo(0,0);
 }
-zoom.onclick=()=>applyScale(full?1:2);
+zoom.onclick=()=>applyScale(full?1:Math.max(1,7680/((window.devicePixelRatio||1)*Math.max(1,viewport.clientWidth))));
 viewport.addEventListener('wheel',e=>{e.preventDefault();const r=viewport.getBoundingClientRect();applyScale(scale*(e.deltaY<0?1.18:1/1.18),e.clientX-r.left,e.clientY-r.top);},{passive:false});
 const oldShow=show;show=function(){viewport.classList.toggle('checker',background==='transparent');oldShow();syncButtons();};
 const groups=[];
