@@ -165,6 +165,8 @@ function inImageMargin(e){
  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)return true;
  if(full||!mobileViewer.matches)return false;
  const relativeY=(e.clientY-b.top)/b.height;
+ const relativeX=(e.clientX-b.left)/b.width;
+ if(relativeX>0.32&&relativeX<0.68&&relativeY>0.60&&relativeY<0.96)return false;
  if(relativeY>0.90)return true;
  if(!silhouette)return false;
  const x=Math.floor((e.clientX-b.left)/b.width*silhouette.width),y=Math.floor((e.clientY-b.top)/b.height*silhouette.height);
