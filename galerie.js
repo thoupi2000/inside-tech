@@ -248,9 +248,22 @@ viewport.addEventListener('pointerdown',clearTapAnimation,true);
 dialog.addEventListener('close',clearTapAnimation);
 
 /* PC : clic sur l'image pour zoomer, sans confondre clic et déplacement. */
+function desktopObject(e){
+ const b=image.getBoundingClientRect();
+ const x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
+ if(x<0||x>=1||y<0||y>=1)return false;
+ if(!silhouette)return x>0.08&&x<0.92&&y>0.04&&y<0.90;
+ const px=Math.floor(x*silhouette.width),py=Math.floor(y*silhouette.height);
+ return silhouette.data[(py*silhouette.width+px)*4+3]>35;
+}
+image.addEventListener('pointermove',e=>{
+ if(mobileViewer.matches||e.pointerType==='touch'||drag)return;
+ image.style.cursor=desktopObject(e)?(full?'zoom-out':'pointer'):(full?'grab':'default');
+});
+image.addEventListener('pointerleave',()=>{if(!mobileViewer.matches&&!drag)image.style.cursor='';});
 let desktopTap=null;
 viewport.addEventListener('pointerdown',e=>{
- if(mobileViewer.matches||e.pointerType==='touch'||e.button!==0||e.target!==image)return;
+ if(mobileViewer.matches||e.pointerType==='touch'||e.button!==0||e.target!==image||!desktopObject(e))return;
  desktopTap={id:e.pointerId,x:e.clientX,y:e.clientY};
 },true);
 viewport.addEventListener('pointermove',e=>{
