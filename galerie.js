@@ -105,11 +105,11 @@ window.addEventListener('resize',()=>{if(full&&dialog.open)applyScale(scale);});
 let marginDown=false;
 function fullscreenMargin(e){
  if(document.fullscreenElement!==dialog&&!dialog.classList.contains('expanded'))return false;
- if(e.target!==viewport&&e.target!==dialog)return false;
- const r=image.getBoundingClientRect();
- return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;
+ if(mobileViewer.matches||![viewport,dialog,image].includes(e.target))return false;
+ return !desktopObject(e);
 }
-dialog.addEventListener('pointerdown',e=>{marginDown=e.button===0&&fullscreenMargin(e);});
+dialog.addEventListener('pointerdown',e=>{marginDown=e.button===0&&fullscreenMargin(e)?{x:e.clientX,y:e.clientY}:false;});
+dialog.addEventListener('pointermove',e=>{if(marginDown&&Math.hypot(e.clientX-marginDown.x,e.clientY-marginDown.y)>5)marginDown=false;});
 dialog.addEventListener('pointercancel',()=>{marginDown=false;});
 dialog.addEventListener('click',async e=>{
  const leave=marginDown&&fullscreenMargin(e);marginDown=false;
@@ -263,7 +263,7 @@ image.addEventListener('pointermove',e=>{
 image.addEventListener('pointerleave',()=>{if(!mobileViewer.matches&&!drag)image.style.cursor='';});
 let desktopTap=null;
 viewport.addEventListener('pointerdown',e=>{
- if(mobileViewer.matches||e.pointerType==='touch'||e.button!==0||(!full&&(e.target!==image||!desktopObject(e))))return;
+ if(mobileViewer.matches||e.pointerType==='touch'||e.button!==0||fullscreenMargin(e)||(!full&&(e.target!==image||!desktopObject(e))))return;
  desktopTap={id:e.pointerId,x:e.clientX,y:e.clientY};
 },true);
 viewport.addEventListener('pointermove',e=>{
