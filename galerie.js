@@ -127,7 +127,7 @@ function touchCenter(){const [a,b]=touches.values();return {x:(a.x+b.x)/2,y:(a.y
 viewport.addEventListener('pointerdown',e=>{
  if(!mobileViewer.matches||e.pointerType!=='touch')return;
  touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
- viewport.setPointerCapture(e.pointerId);
+ if(!inImageMargin(e)||full)viewport.setPointerCapture(e.pointerId);
  if(touches.size===2){pinch=touchCenter();pan=null;}
  else if(touches.size===1)pan={x:e.clientX,y:e.clientY};
 },true);
@@ -155,20 +155,18 @@ function inImageMargin(e){
 }
 function closeZone(e){
  const v=viewport.getBoundingClientRect();
- if(e.clientX<v.left||e.clientX>v.right||e.clientY<v.top||e.clientY>v.bottom)return false;
- return inImageMargin(e)||(!full&&e.target===viewport);
+ return e.clientX>=v.left&&e.clientX<=v.right&&e.clientY>=v.top&&e.clientY<=v.bottom&&inImageMargin(e);
 }
 dialog.addEventListener('pointerdown',e=>{
  if(!mobileViewer.matches)return;
- if(!e.isPrimary||closeTap){closeTap=null;return;}
- if(e.button===0&&closeZone(e))closeTap={id:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now()};
+ closeTap=e.isPrimary&&e.button===0&&closeZone(e)?{id:e.pointerId,x:e.clientX,y:e.clientY}:null;
 },true);
 dialog.addEventListener('pointermove',e=>{
  if(closeTap&&e.pointerId===closeTap.id&&Math.hypot(e.clientX-closeTap.x,e.clientY-closeTap.y)>18)closeTap=null;
 },true);
 dialog.addEventListener('pointerup',e=>{
  const tap=closeTap;closeTap=null;
- if(tap&&tap.id===e.pointerId&&performance.now()-tap.t<700&&closeZone(e)&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<=18)dialog.close();
+ if(tap&&tap.id===e.pointerId&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<=18){e.preventDefault();dialog.close();}
 },true);
 dialog.addEventListener('pointercancel',()=>{closeTap=null;},true);
 dialog.addEventListener('close',()=>{closeTap=null;});
