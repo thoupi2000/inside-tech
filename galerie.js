@@ -163,7 +163,10 @@ maskImage.src=root+'DualSense-Micro-actif/apercu-4k-transparent.webp';
 function inImageMargin(e){
  const b=image.getBoundingClientRect();
  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)return true;
- if(full||!mobileViewer.matches||!silhouette)return false;
+ if(full||!mobileViewer.matches)return false;
+ const relativeY=(e.clientY-b.top)/b.height;
+ if(relativeY>0.90)return true;
+ if(!silhouette)return false;
  const x=Math.floor((e.clientX-b.left)/b.width*silhouette.width),y=Math.floor((e.clientY-b.top)/b.height*silhouette.height);
  for(let dy=-5;dy<=5;dy++)for(let dx=-5;dx<=5;dx++){
  const px=x+dx,py=y+dy;
