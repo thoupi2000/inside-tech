@@ -31,7 +31,7 @@ const zoom=document.querySelector('#zoom');zoom.textContent='Zoom HD';zoom.oncli
 /* Déplacement à la souris et fermeture hors visionneuse */
 let drag=null,dragFrame=0,dragTarget=null;
 function flushDrag(){dragFrame=0;if(!dragTarget)return;const p=dragTarget;dragTarget=null;viewport.scrollTo({left:p.x,top:p.y,behavior:'instant'});}
-image.draggable=false;image.style.userSelect='none';image.style.webkitUserDrag='none';
+image.style.flexShrink='0';image.draggable=false;image.style.userSelect='none';image.style.webkitUserDrag='none';
 viewport.addEventListener('pointerdown',e=>{
  if(e.pointerType==='touch'||!full||e.button!==0||e.target!==image||!desktopObject(e))return;
  e.preventDefault();
@@ -55,7 +55,7 @@ dialog.addEventListener('close',()=>{stopDrag();outsideDown=false;});
 /* Pearl viewer controls */
 let scale=1;
 const info=document.createElement('span');info.className='image-info';document.querySelector('.viewer-controls').prepend(info);
-function updateInfo(){info.textContent=mobileViewer.matches?'3840 × 2160 px · WebP':'7680 × 4320 px · PNG';}
+function updateInfo(){if(active===0&&image.style.opacity==='0'){info.textContent='7680 × 4320 px · HD';return;}info.textContent=mobileViewer.matches?'3840 × 2160 px · WebP':'7680 × 4320 px · PNG';}
 image.addEventListener('load',updateInfo);
 function applyScale(next,x=viewport.clientWidth/2,y=viewport.clientHeight/2){
  const oldW=image.offsetWidth||1,oldH=image.offsetHeight||1;
@@ -339,10 +339,10 @@ async function startDeep(){
  Object.assign(host.style,{position:'absolute',inset:'0',background:'#fff',zIndex:'2',touchAction:'none'});
  viewport.style.position='relative';viewport.append(host);
  for(const type of ['pointerdown','pointermove','pointerup','pointercancel','wheel','click','dblclick','touchstart','touchmove','touchend'])host.addEventListener(type,e=>e.stopPropagation());
- const source=new O.DziTileSource({width:7680,height:4320,tileSize:512,tileOverlap:1,tilesUrl:base,fileFormat:'webp'});
+ const source={width:7680,height:4320,tileSize:512,tileOverlap:1,minLevel:0,maxLevel:13,getTileUrl:(level,x,y)=>base+level+'/'+x+'_'+y+'.webp'};
  deepViewer=O({element:host,tileSources:source,showNavigationControl:false,showNavigator:false,animationTime:0.35,blendTime:0.12,maxZoomPixelRatio:1,visibilityRatio:0.8,constrainDuringPan:true,gestureSettingsMouse:{clickToZoom:false,dblClickToZoom:false,scrollToZoom:true},gestureSettingsTouch:{clickToZoom:false,dblClickToZoom:false,pinchToZoom:true}});
  const viewer=deepViewer;
- viewer.addHandler('open',()=>{if(viewer!==deepViewer)return;image.style.opacity='0';image.style.pointerEvents='none';info.textContent='7680 × 4320 px · HD';});
+ viewer.addHandler('tile-drawn',()=>{if(viewer!==deepViewer)return;image.style.opacity='0';image.style.pointerEvents='none';info.textContent='7680 × 4320 px · HD';});
  viewer.addHandler('open-failed',()=>{if(viewer===deepViewer)clearDeep();});
  viewer.addHandler('tile-load-failed',()=>{if(viewer===deepViewer&&image.style.opacity!=='0')clearDeep();});
  viewer.addHandler('canvas-click',e=>{
