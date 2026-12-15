@@ -260,3 +260,6 @@ dialog .viewer-controls{gap:10px}
 /* Couleur du titre au survol, synchronisée avec le logo rétro. */
 @media (hover:hover) and (pointer:fine){#gallery .card h3{transition:color 300ms ease}#gallery .card:nth-child(1):hover h3{color:#2455a5}#gallery .card:nth-child(2):hover h3{color:#658b16}} 
 @media (prefers-reduced-motion:reduce){#gallery .card h3{transition:none!important}}
+
+/* Titre PlayStation : quatre couleurs du logo historique, sans affecter le logo. */
+@media (hover:hover) and (pointer:fine){#gallery .card:nth-child(1) h3>span{background-image:linear-gradient(90deg,#df0024 0%,#df0024 18%,#d6a900 34%,#00a6a0 60%,#2455a5 86%);background-clip:text;-webkit-background-clip:text;background-repeat:no-repeat;transition:color 300ms ease}#gallery .card:nth-child(1):hover h3>span{color:transparent}#gallery .card:nth-child(1) .card-brand{color:#171717}}
