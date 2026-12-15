@@ -84,10 +84,10 @@ function syncButtons(){for(const [s,g] of groups)Array.from(g.children).forEach(
 cards.forEach(c=>buttonsFor(c.select));
 function rebuildViewerButtons(){const i=groups.findIndex(([s])=>s===micro);if(i>=0){groups[i][1].remove();groups.splice(i,1);}buttonsFor(micro);syncButtons();}syncButtons();
 const fs=document.createElement('button');fs.type='button';fs.textContent='Plein écran';document.querySelector('.viewer-head').insertBefore(fs,document.querySelector('.viewer-head form'));
-fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await dialog.requestFullscreen();}catch(e){dialog.classList.toggle('expanded');syncFullscreen();}};
+fs.onclick=async()=>{if(deepHost)deepHost.style.visibility='hidden';try{if(document.fullscreenElement)await document.exitFullscreen();else await dialog.requestFullscreen();}catch(e){dialog.classList.toggle('expanded');syncFullscreen();}};
 function syncFullscreen(){if(typeof deepViewer!=='undefined'&&deepViewer)resetDeepAfterLayout();fs.hidden=document.fullscreenElement===dialog||dialog.classList.contains('expanded');fs.style.display=fs.hidden?'none':'';}
 document.addEventListener('fullscreenchange',syncFullscreen);
-dialog.querySelector('.viewer-head form').addEventListener('submit',async e=>{if(document.fullscreenElement===dialog||dialog.classList.contains('expanded')){e.preventDefault();dialog.classList.remove('expanded');if(document.fullscreenElement===dialog)await document.exitFullscreen();syncFullscreen();}});
+dialog.querySelector('.viewer-head form').addEventListener('submit',async e=>{if(document.fullscreenElement===dialog||dialog.classList.contains('expanded')){e.preventDefault();if(deepHost)deepHost.style.visibility='hidden';dialog.classList.remove('expanded');if(document.fullscreenElement===dialog)await document.exitFullscreen();syncFullscreen();}});
 dialog.addEventListener('close',()=>{scale=1;viewport.style.paddingBlock='';image.style.width='';zoom.textContent='Zoom HD';dialog.classList.remove('expanded');if(document.fullscreenElement===dialog)document.exitFullscreen().catch(()=>{});});
 
 /* Éviter l’enregistrement accidentel en plein écran */
@@ -311,7 +311,7 @@ dialog.addEventListener('close',()=>{desktopTap=null;});
 
 /* DualSense : pyramide HD, avec repli vers la visionneuse originale. */
 let deepViewer=null,deepGeneration=0,deepHost=null,deepKey=null,deepResetPending=false,deepResetTimer;
-function resetDeepAfterLayout(){deepResetPending=true;clearTimeout(deepResetTimer);const v=deepViewer;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(v&&v===deepViewer&&v.viewport){v.viewport.goHome(true);v.viewport.applyConstraints(true);zoom.textContent='Zoom HD';zoom.setAttribute('aria-pressed','false');}}));deepResetTimer=setTimeout(()=>{if(v&&v===deepViewer&&v.viewport){v.viewport.goHome(true);v.viewport.applyConstraints(true);zoom.textContent='Zoom HD';zoom.setAttribute('aria-pressed','false');}deepResetPending=false;},250);}
+function resetDeepAfterLayout(){if(deepHost)deepHost.style.visibility='hidden';deepResetPending=true;clearTimeout(deepResetTimer);const v=deepViewer;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(v&&v===deepViewer&&v.viewport){v.viewport.goHome(true);v.viewport.applyConstraints(true);zoom.textContent='Zoom HD';zoom.setAttribute('aria-pressed','false');}}));deepResetTimer=setTimeout(()=>{if(v&&v===deepViewer&&v.viewport){v.viewport.goHome(true);v.viewport.applyConstraints(true);zoom.textContent='Zoom HD';zoom.setAttribute('aria-pressed','false');}deepResetPending=false;if(v===deepViewer&&deepHost)deepHost.style.visibility='visible';},100);}
 
 const deepScript=new Promise((resolve,reject)=>{
  const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/openseadragon@5.0.1/build/openseadragon/openseadragon.min.js';script.onload=resolve;script.onerror=reject;document.head.append(script);
