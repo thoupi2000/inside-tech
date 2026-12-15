@@ -1,24 +1,32 @@
 const root='https://pub-2916889a5e2b4feba86217bc09133622.r2.dev/Galerie/';
 const gallery=document.querySelector('#gallery'), dialog=document.querySelector('dialog'), image=document.querySelector('#large-image'), viewport=dialog.querySelector('.viewport');
-const variants=[['Micro activé','DualSense-Micro-actif'],['Micro coupé','- DualSense-Micro-coupe']];
-let variant=0, full=false, background='blanc';
+const collections=[
+ {title:'Manette DualSense',label:'État du micro',variants:[['Micro activé','DualSense-Micro-actif'],['Micro coupé','- DualSense-Micro-coupe']]},
+ {title:'Manette Xbox One',label:'Version',variants:[['Precision','Xbox-One-Precision'],['Precision LED','Xbox-One-Precision-LED']]}
+];
+let active=0,variant=0,full=false,background='blanc';
 const mobileViewer=matchMedia('(max-width:700px)');
-const url=(file)=>root+encodeURIComponent(variants[variant][1])+'/'+file;
-const card=document.createElement('article');card.className='card';card.innerHTML='<button class="card-preview" aria-label="Agrandir la DualSense"><img alt="Manette DualSense" width="3840" height="2160"></button><div class="card-details"><p class="edition">Collection 01 · Gaming</p><h3>Manette DualSense</h3><div class="downloads"><select aria-label="État du micro"><option value="0">Micro activé</option><option value="1">Micro coupé</option></select><button class="download" type="button">Explorer l’œuvre</button></div></div>';gallery.append(card);
+const url=(file,c=active,v=variant)=>root+encodeURIComponent(collections[c].variants[v][1])+'/'+file;
+function fallback(img,file,c=active,v=variant){const src=url(file,c,v);if(img.getAttribute('src')===src)return;img.onerror=()=>{img.onerror=null;if(c===0&&v===1)img.src=root+'DualSense-Micro-coupe/'+file;};img.src=src;}
+const cards=collections.map((item,c)=>{
+ const card=document.createElement('article');card.className='card';
+ card.innerHTML='<button class="card-preview"><img width="3840" height="2160"></button><div class="card-details"><p class="edition">Collection 01 · Gaming</p><h3></h3><div class="downloads"><select></select><button class="download" type="button">Explorer l’œuvre</button></div></div>';
+ card.querySelector('h3').textContent=item.title;card.querySelector('img').alt=item.title;card.querySelector('button').setAttribute('aria-label','Agrandir '+item.title);
+ const select=card.querySelector('select');select.setAttribute('aria-label',item.label);
+ item.variants.forEach(([label],i)=>select.add(new Option(label,String(i))));
+ const preview=card.querySelector('img');fallback(preview,'apercu-4k-blanc.webp',c,0);
+ select.onchange=()=>{fallback(preview,'apercu-4k-blanc.webp',c,Number(select.value));if(dialog.open&&active===c){variant=Number(select.value);show();}};
+ const launch=()=>{active=c;variant=Number(select.value);open();};
+ card.querySelector('button').onclick=launch;card.querySelector('.download').onclick=launch;gallery.append(card);return {card,select,preview};
+});
 document.querySelector('#empty-gallery').hidden=true;
-const preview=card.querySelector('img');
-function fallback(img,file){if(img.getAttribute('src')===url(file))return;img.onerror=()=>{img.onerror=null;if(variant===1)img.src=root+'DualSense-Micro-coupe/'+file;};img.src=url(file);}
-function refresh(){fallback(preview,'apercu-4k-blanc.webp');if(dialog.open)show();}
-card.querySelector('select').onchange=e=>{variant=Number(e.target.value);refresh();};
-const controls=document.querySelector('#viewer-download');controls.innerHTML='<div class="downloads"><select aria-label="Micro"><option value="0">Micro activé</option><option value="1">Micro coupé</option></select></div>';
+const controls=document.querySelector('#viewer-download');controls.innerHTML='<div class="downloads"><select aria-label="Version"></select></div>';
 const micro=controls.querySelector('select');
-function show(){micro.value=variant;const file=background+'.png';fallback(image,full&&!mobileViewer.matches?file:'apercu-4k-'+background+'.webp');document.querySelector('#planche-title').textContent='Manette DualSense · '+variants[variant][0];}
-micro.onchange=()=>{variant=Number(micro.value);card.querySelector('select').value=variant;refresh();};
-function open(){full=false;background='blanc';viewport.classList.remove('zoomed');document.querySelector('#zoom').setAttribute('aria-pressed','false');dialog.showModal();show();}
-card.querySelector('button').onclick=open;card.querySelector('.download').onclick=open;
+function show(){micro.value=String(variant);const file='blanc.png';fallback(image,full&&!mobileViewer.matches?file:'apercu-4k-blanc.webp');document.querySelector('#planche-title').textContent=collections[active].title+' · '+collections[active].variants[variant][0];image.alt=collections[active].title;}
+micro.onchange=()=>{variant=Number(micro.value);const c=cards[active];c.select.value=String(variant);fallback(c.preview,'apercu-4k-blanc.webp',active,variant);show();};
+function open(){full=false;background='blanc';micro.replaceChildren(...collections[active].variants.map(([label],i)=>new Option(label,String(i))));rebuildViewerButtons();viewport.classList.remove('zoomed');document.querySelector('#zoom').setAttribute('aria-pressed','false');dialog.showModal();show();}
 for(const id of ['prev','next'])document.querySelector('#'+id).hidden=true;
 const zoom=document.querySelector('#zoom');zoom.textContent='Zoom HD';zoom.onclick=()=>{full=!full;viewport.classList.toggle('zoomed',full);zoom.setAttribute('aria-pressed',String(full));show();if(!full)viewport.scrollTo(0,0);};
-refresh();
 
 /* Déplacement à la souris et fermeture hors visionneuse */
 let drag=null;
@@ -46,7 +54,7 @@ dialog.addEventListener('close',()=>{stopDrag();outsideDown=false;});
 /* Pearl viewer controls */
 let scale=1;
 const info=document.createElement('span');info.className='image-info';document.querySelector('.viewer-controls').prepend(info);
-function updateInfo(){if(mobileViewer.matches){info.textContent='3840 × 2160 px · WebP · '+(variant?'860':'859')+' Ko';return;}info.textContent='7680 × 4320 px · PNG · '+'30,9'+' Mo';}
+function updateInfo(){info.textContent=mobileViewer.matches?'3840 × 2160 px · WebP':'7680 × 4320 px · PNG';}
 image.addEventListener('load',updateInfo);
 function applyScale(next,x=viewport.clientWidth/2,y=viewport.clientHeight/2){
  const oldW=image.offsetWidth||1,oldH=image.offsetHeight||1;
@@ -72,7 +80,8 @@ const oldShow=show;show=function(){viewport.classList.remove('checker');oldShow(
 const groups=[];
 function buttonsFor(select){const group=document.createElement('div');group.className='pearl-options';group.setAttribute('role','group');group.setAttribute('aria-label',select.getAttribute('aria-label')||'Options');for(const opt of select.options){const b=document.createElement('button');b.type='button';b.textContent=opt.text; b.onclick=()=>{select.value=opt.value;select.dispatchEvent(new Event('change'));syncButtons();};group.append(b);}select.hidden=true;select.after(group);groups.push([select,group]);}
 function syncButtons(){for(const [s,g] of groups)Array.from(g.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(s.options[i].value===s.value)));}
-[card.querySelector('select'),micro].forEach(buttonsFor);syncButtons();
+cards.forEach(c=>buttonsFor(c.select));
+function rebuildViewerButtons(){const i=groups.findIndex(([s])=>s===micro);if(i>=0){groups[i][1].remove();groups.splice(i,1);}buttonsFor(micro);syncButtons();}syncButtons();
 const fs=document.createElement('button');fs.type='button';fs.textContent='Plein écran';document.querySelector('.viewer-head').insertBefore(fs,document.querySelector('.viewer-head form'));
 fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await dialog.requestFullscreen();}catch(e){dialog.classList.toggle('expanded');syncFullscreen();}};
 function syncFullscreen(){fs.hidden=document.fullscreenElement===dialog||dialog.classList.contains('expanded');fs.style.display=fs.hidden?'none':'';}
@@ -88,16 +97,16 @@ const saveOriginal=document.createElement('button');
 saveOriginal.type='button';saveOriginal.className='download';saveOriginal.textContent='Télécharger';
 controls.querySelector('.downloads').append(saveOriginal);
 saveOriginal.onclick=async()=>{
- const v=variant,b=background,file=b+'.png',source=url(file);
+ const c=active,v=variant,b=background,file=b+'.png',source=url(file);
  saveOriginal.disabled=true;saveOriginal.textContent='Téléchargement…';
  try{
   let response=await fetch(source);
-  if(!response.ok&&v===1)response=await fetch(root+'DualSense-Micro-coupe/'+file);
+  if(!response.ok&&c===0&&v===1)response=await fetch(root+'DualSense-Micro-coupe/'+file);
   if(!response.ok)throw new Error('HTTP '+response.status);
   const blob=await response.blob();
   if(!blob.type.startsWith('image/png'))throw new Error('Format inattendu');
   const objectURL=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=objectURL;a.download='DualSense-Micro-'+(v?'coupe':'actif')+'-'+b+'-8K.png';
+  a.href=objectURL;a.download=(c===0?'DualSense-Micro-'+(v?'coupe':'actif'):collections[c].variants[v][1])+'-'+b+'-8K.png';
   dialog.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(objectURL),60000);
  }catch(e){alert('Le téléchargement du PNG a échoué. Réessaie dans un instant.');}
  finally{saveOriginal.disabled=false;saveOriginal.textContent='Télécharger';}
@@ -174,6 +183,7 @@ function inImageMargin(e){
  const relativeX=(e.clientX-b.left)/b.width;
  if(relativeX>0.19&&relativeX<0.81&&relativeY>0.60&&relativeY<0.96)return false;
  if(relativeY>0.90)return true;
+ if(active!==0)return relativeX<0.15||relativeX>0.85||relativeY<0.08||relativeY>0.88;
  if(!silhouette)return false;
  const x=Math.floor((e.clientX-b.left)/b.width*silhouette.width),y=Math.floor((e.clientY-b.top)/b.height*silhouette.height);
  for(let dy=-5;dy<=5;dy++)for(let dx=-5;dx<=5;dx++){
@@ -258,7 +268,7 @@ function desktopObject(e){
  const b=image.getBoundingClientRect();
  const x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
  if(x<0||x>=1||y<0||y>=1)return false;
- if(!silhouette)return x>0.08&&x<0.92&&y>0.04&&y<0.90;
+ if(active!==0||!silhouette)return x>0.08&&x<0.92&&y>0.04&&y<0.90;
  const px=Math.floor(x*silhouette.width),py=Math.floor(y*silhouette.height);
  return silhouette.data[(py*silhouette.width+px)*4+3]>35;
 }
