@@ -273,3 +273,6 @@ dialog .viewer-controls{gap:10px}
 
 /* Sur ordinateur, l’œuvre s’ouvre directement par son image. */
 @media (hover:hover) and (pointer:fine){#gallery .card-details .downloads>.download{display:none}#gallery .card-details .downloads{justify-content:center}}
+
+/* Largeur stable du bouton rétro/moderne sur mobile. */
+@media (hover:none), (pointer:coarse){#gallery .card-details .downloads>.download{box-sizing:border-box;width:100px;min-width:100px;max-width:100px;flex:0 0 100px;text-align:center;white-space:nowrap}}
