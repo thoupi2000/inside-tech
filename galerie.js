@@ -363,11 +363,12 @@ async function startDeep(){
  viewer.addHandler('canvas-click',e=>{
  e.preventDefaultAction=true;
  if(!e.quick)return;
+ if(mobileViewer.matches)return;
  if(!deepObject(e.position)){if(document.fullscreenElement===dialog)document.exitFullscreen().catch(()=>{});else if(dialog.classList.contains('expanded')){dialog.classList.remove('expanded');syncFullscreen();}else dialog.close();return;}
  if(mobileViewer.matches)return;
  const v=viewer.viewport;if(v.getZoom()>v.getHomeZoom()*1.05){v.zoomTo(v.getHomeZoom(),null,true);v.panTo(v.getHomeBounds().getCenter(),true);v.applyConstraints(true);}else v.zoomTo(v.getMaxZoom(),v.pointFromPixel(e.position,true),true);
  });
- viewer.addHandler('canvas-double-click',e=>{e.preventDefaultAction=true;if(!mobileViewer.matches||!deepObject(e.position))return;const v=viewer.viewport;if(v.getZoom()>v.getHomeZoom()*1.05){v.zoomTo(v.getHomeZoom(),null,true);v.panTo(v.getHomeBounds().getCenter(),true);v.applyConstraints(true);}else v.zoomTo(v.getMaxZoom(),v.pointFromPixel(e.position,true));});
+ viewer.addHandler('canvas-double-click',e=>{e.preventDefaultAction=true;if(!mobileViewer.matches)return;if(!deepObject(e.position)){dialog.close();return;}const v=viewer.viewport;if(v.getZoom()>v.getHomeZoom()*1.05){v.zoomTo(v.getHomeZoom(),null,true);v.panTo(v.getHomeBounds().getCenter(),true);v.applyConstraints(true);}else v.zoomTo(v.getMaxZoom(),v.pointFromPixel(e.position,true));});
  viewer.addHandler('canvas-drag',e=>{if(viewer.viewport.getZoom()<=viewer.viewport.getHomeZoom()*1.01)e.preventDefaultAction=true;});
  viewer.addHandler('resize',()=>{if(deepResetPending)resetDeepAfterLayout();});
  viewer.addHandler('zoom',()=>{if(viewer.viewport.getZoom()<viewer.viewport.getHomeZoom()-0.00001){viewer.viewport.goHome(true);return;}if(viewer!==deepViewer)return;const v=viewer.viewport;const z=v.getZoom()>v.getHomeZoom()*1.05;zoom.textContent=z?'Réinitialiser':'Zoom HD';zoom.setAttribute('aria-pressed',String(z));});
