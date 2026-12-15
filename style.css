@@ -256,3 +256,7 @@ dialog .viewer-controls{gap:10px}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){#gallery .card-brand svg{transition:transform 300ms cubic-bezier(.2,.7,.2,1),filter 300ms ease;transform-origin:center}#gallery .card:hover .card-brand svg{transform:scale(1.12)}}
 
 #gallery .card-brand svg{position:absolute;inset:0;width:100%;height:100%}#gallery .card-brand .brand-retro{opacity:0} @media(hover:hover) and (pointer:fine){#gallery .card-brand svg{transition:transform 300ms cubic-bezier(.2,.7,.2,1),opacity 300ms ease}#gallery .card:hover .brand-modern{opacity:0}#gallery .card:hover .brand-retro{opacity:1}} @media(prefers-reduced-motion:reduce){#gallery .card-brand svg{transition:none!important;transform:none!important}}
+
+/* Couleur du titre au survol, synchronisée avec le logo rétro. */
+@media (hover:hover) and (pointer:fine){#gallery .card h3{transition:color 300ms ease}#gallery .card:nth-child(1):hover h3{color:#2455a5}#gallery .card:nth-child(2):hover h3{color:#658b16}} 
+@media (prefers-reduced-motion:reduce){#gallery .card h3{transition:none!important}}
