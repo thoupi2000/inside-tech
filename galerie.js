@@ -351,7 +351,7 @@ async function startDeep(){
  viewport.style.position='relative';viewport.append(host);host.style.visibility='hidden';
  for(const type of ['pointerdown','pointermove','pointerup','pointercancel','wheel','click','dblclick','touchstart','touchmove','touchend'])host.addEventListener(type,e=>e.stopPropagation());
  const source=new O.DziTileSource({width:7680,height:4320,tileSize:512,tileOverlap:1,tilesUrl:base,fileFormat:'webp'});source.getTileUrl=(level,x,y)=>base+level+'/'+x+'_'+y+'.webp';
- deepViewer=O({element:host,tileSources:source,showNavigationControl:false,showNavigator:false,animationTime:mobileViewer.matches?0.5:0.35,blendTime:mobileViewer.matches?0:0.12,maxZoomPixelRatio:1,minZoomImageRatio:1,visibilityRatio:1,constrainDuringPan:true,gestureSettingsMouse:{clickToZoom:false,dblClickToZoom:false,scrollToZoom:true},gestureSettingsTouch:{clickToZoom:false,dblClickToZoom:false,pinchToZoom:true,flickEnabled:false}});
+ deepViewer=O({element:host,tileSources:source,showNavigationControl:false,showNavigator:false,animationTime:mobileViewer.matches?0.5:0.35,blendTime:mobileViewer.matches?0:0.12,maxZoomPixelRatio:mobileViewer.matches?0.5:1,minZoomImageRatio:1,visibilityRatio:1,constrainDuringPan:true,gestureSettingsMouse:{clickToZoom:false,dblClickToZoom:false,scrollToZoom:true},gestureSettingsTouch:{clickToZoom:false,dblClickToZoom:false,pinchToZoom:true,flickEnabled:false}});
  const viewer=deepViewer;
  viewer.insideVariants={};viewer.addHandler('open',()=>{if(viewer!==deepViewer)return;viewer.insideVariants[key]=viewer.world.getItemAt(0);viewer.insideVariants[key].setPreload(true);preloadDeepVariant(viewer,key==='0'?'1':'0');});
  let activated=false;
