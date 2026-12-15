@@ -2,7 +2,7 @@ const root='https://pub-2916889a5e2b4feba86217bc09133622.r2.dev/Galerie/';
 const gallery=document.querySelector('#gallery'), dialog=document.querySelector('dialog'), image=document.querySelector('#large-image'), viewport=dialog.querySelector('.viewport');
 const collections=[
  {title:'Manette DualSense',label:'État du micro',variants:[['Micro activé','DualSense-Micro-actif'],['Micro coupé','- DualSense-Micro-coupe']]},
- {title:'Manette Xbox One',label:'Version',variants:[['LED éteinte','Xbox-One-Precision'],['LED allumée','Xbox-One-Precision-LED']]}
+ {title:'Manette Xbox One',label:'Version',variants:[['Logo éteint','Xbox-One-Precision'],['Logo allumé','Xbox-One-Precision-LED']]}
 ];
 let active=0,variant=0,full=false,background='blanc';
 const mobileViewer=matchMedia('(max-width:700px)');
