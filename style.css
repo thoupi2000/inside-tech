@@ -248,3 +248,6 @@ dialog .viewer-controls{gap:10px}
 
 /* Mobile : contenir les aperçus agrandis sans bloquer le déplacement HD. */
 @media(max-width:700px){html,body{max-width:100%;overflow-x:clip}#gallery{grid-template-columns:minmax(0,1fr)}#gallery .card{min-width:0;max-width:100%;overflow:hidden}#gallery .card-preview{max-width:100%}#gallery .card-details{min-width:0} .top,.section-head,footer.wrap{flex-wrap:wrap}}
+
+/* Xbox mobile : agrandir uniquement la vue initiale, sans toucher au zoom ni au PC. */
+@media(max-width:700px){dialog.xbox-mobile-fit .viewport:not(.zoomed){overflow:hidden}dialog.xbox-mobile-fit .viewport:not(.zoomed) img{width:110%;max-width:none;height:auto;max-height:none;object-fit:contain;flex-shrink:0}}
