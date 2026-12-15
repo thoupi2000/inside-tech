@@ -270,3 +270,6 @@ dialog .viewer-controls{gap:10px}
 
 /* Logo historique tactile : appui indépendant de la visionneuse. */
 @media (hover:none), (pointer:coarse){#gallery .card-brand{cursor:pointer;touch-action:manipulation;z-index:2}#gallery .card-brand svg{transition:opacity 300ms ease,transform 300ms ease}#gallery .card.retro-touch .brand-modern{opacity:0}#gallery .card.retro-touch .brand-retro{opacity:1;transform:scale(1.12)}#gallery .card.retro-touch h3>span{background-clip:text;-webkit-background-clip:text;color:transparent}#gallery .card:nth-child(1).retro-touch h3>span{background-image:linear-gradient(90deg,#df0024 0%,#df0024 18%,#d6a900 34%,#00a6a0 60%,#2455a5 86%)}#gallery .card:nth-child(2).retro-touch h3>span{background-image:linear-gradient(90deg,#b2b923 0%,#779d1b 48%,#365b0c 100%)}}
+
+/* Sur ordinateur, l’œuvre s’ouvre directement par son image. */
+@media (hover:hover) and (pointer:fine){#gallery .card-details .downloads>.download{display:none}#gallery .card-details .downloads{justify-content:center}}
