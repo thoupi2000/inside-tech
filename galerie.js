@@ -9,7 +9,7 @@ const mobileViewer=matchMedia('(max-width:700px)');
 const url=(file,c=active,v=variant)=>root+encodeURIComponent(collections[c].variants[v][1])+'/'+file;
 function fallback(img,file,c=active,v=variant){const src=url(file,c,v);if(img.getAttribute('src')===src)return;img.onerror=()=>{img.onerror=null;if(c===0&&v===1)img.src=root+'DualSense-Micro-coupe/'+file;};img.src=src;}
 const cards=collections.map((item,c)=>{
- const card=document.createElement('article');card.className='card';Object.assign(card.style,{border:'1px solid rgba(30,40,55,.12)',borderRadius:'18px',boxSizing:'border-box',paddingBottom:'18px'});
+ const card=document.createElement('article');card.className='card';Object.assign(card.style,{border:'1px solid rgba(30,40,55,.12)',borderRadius:'18px',boxSizing:'border-box',paddingBottom:'18px',paddingTop:'clamp(24px, 2.8vw, 48px)'});
  card.innerHTML='<button class="card-preview"><img width="3840" height="2160"></button><div class="card-details"><p class="edition">Collection 01 · Gaming</p><h3></h3><div class="downloads"><select></select><button class="download" type="button">Explorer l’œuvre</button></div></div>';
  card.querySelector('h3').textContent=item.title;card.querySelector('img').alt=item.title;card.querySelector('button').setAttribute('aria-label','Agrandir '+item.title);
  const select=card.querySelector('select');select.setAttribute('aria-label',item.label);
