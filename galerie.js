@@ -350,7 +350,7 @@ async function startDeep(){
  viewport.style.position='relative';viewport.append(host);host.style.visibility='hidden';
  for(const type of ['pointerdown','pointermove','pointerup','pointercancel','wheel','click','dblclick','touchstart','touchmove','touchend'])host.addEventListener(type,e=>e.stopPropagation());
  const source=new O.DziTileSource({width:7680,height:4320,tileSize:512,tileOverlap:1,tilesUrl:base,fileFormat:'webp'});source.getTileUrl=(level,x,y)=>base+level+'/'+x+'_'+y+'.webp';
- deepViewer=O({element:host,tileSources:source,showNavigationControl:false,showNavigator:false,animationTime:0.35,blendTime:0.12,maxZoomPixelRatio:1,minZoomImageRatio:1,visibilityRatio:1,constrainDuringPan:true,gestureSettingsMouse:{clickToZoom:false,dblClickToZoom:false,scrollToZoom:true},gestureSettingsTouch:{clickToZoom:false,dblClickToZoom:false,pinchToZoom:true}});
+ deepViewer=O({element:host,tileSources:source,showNavigationControl:false,showNavigator:false,animationTime:0.35,blendTime:mobileViewer.matches?0:0.12,maxZoomPixelRatio:1,minZoomImageRatio:1,visibilityRatio:1,constrainDuringPan:true,gestureSettingsMouse:{clickToZoom:false,dblClickToZoom:false,scrollToZoom:true},gestureSettingsTouch:{clickToZoom:false,dblClickToZoom:false,pinchToZoom:true,flickEnabled:false}});
  const viewer=deepViewer;
  viewer.insideVariants={};viewer.addHandler('open',()=>{if(viewer!==deepViewer)return;viewer.insideVariants[key]=viewer.world.getItemAt(0);viewer.insideVariants[key].setPreload(true);preloadDeepVariant(viewer,key==='0'?'1':'0');});
  let activated=false;
@@ -359,7 +359,7 @@ async function startDeep(){
  viewer.addHandler('open-failed',()=>{if(viewer===deepViewer)clearDeep();});
  viewer.addHandler('tile-load-failed',e=>{console.warn('Inside Tech HD tile',e.message,e.tile?.url);});setTimeout(()=>{if(viewer===deepViewer&&image.style.opacity!=='0')clearDeep();},12000);
  viewer.addHandler('canvas-hover',e=>{host.style.cursor=deepObject(e.position)?'pointer':'default';});
- host.addEventListener('pointermove',e=>{if(!deepViewer)return;const b=host.getBoundingClientRect();host.style.cursor=deepObject(new O.Point(e.clientX-b.left,e.clientY-b.top))?'pointer':'default';});
+ host.addEventListener('pointermove',e=>{if(!deepViewer||e.pointerType==='touch')return;const b=host.getBoundingClientRect();host.style.cursor=deepObject(new O.Point(e.clientX-b.left,e.clientY-b.top))?'pointer':'default';});
  viewer.addHandler('canvas-click',e=>{
  e.preventDefaultAction=true;
  if(!e.quick)return;
