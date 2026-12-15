@@ -61,7 +61,7 @@ function applyScale(next,x=viewport.clientWidth/2,y=viewport.clientHeight/2){
  const oldW=image.offsetWidth||1,oldH=image.offsetHeight||1;
  const vr=viewport.getBoundingClientRect(),ir=image.getBoundingClientRect();
  const rx=mobileViewer.matches?(vr.left+x-ir.left)/oldW:(viewport.scrollLeft+x)/oldW,ry=mobileViewer.matches?(vr.top+y-ir.top)/oldH:(viewport.scrollTop+y)/oldH;
- const was=full;const maxScale=Math.max(1,(mobileViewer.matches&&active===0?3840*1.5:7680)/((window.devicePixelRatio||1)*Math.max(1,viewport.clientWidth)));scale=Math.max(1,Math.min(maxScale,next));full=scale>1;
+ const was=full;const maxScale=Math.max(1,(mobileViewer.matches&&active===0?3840*1.8:7680)/((window.devicePixelRatio||1)*Math.max(1,viewport.clientWidth)));scale=Math.max(1,Math.min(maxScale,next));full=scale>1;
  viewport.classList.toggle('zoomed',full);image.style.width=full?Math.min(scale*viewport.clientWidth,(mobileViewer.matches?7680:7680)/(window.devicePixelRatio||1))+'px':'';
  zoom.setAttribute('aria-pressed',String(full));zoom.textContent=full?'Réinitialiser':'Zoom HD';
  if(was!==full)show();
@@ -71,7 +71,7 @@ function applyScale(next,x=viewport.clientWidth/2,y=viewport.clientHeight/2){
 }
 zoom.onclick=()=>{
  if(full){applyScale(1);return;}
- applyScale(Math.max(1,(mobileViewer.matches&&active===0?3840*1.5:7680)/((window.devicePixelRatio||1)*Math.max(1,viewport.clientWidth))));
+ applyScale(Math.max(1,(mobileViewer.matches&&active===0?3840*1.8:7680)/((window.devicePixelRatio||1)*Math.max(1,viewport.clientWidth))));
  const b=image.getBoundingClientRect(),v=viewport.getBoundingClientRect();
  viewport.scrollLeft+=b.left+b.width/2-(v.left+viewport.clientWidth/2);
  viewport.scrollTop+=b.top+b.height/2-(v.top+viewport.clientHeight/2);
@@ -217,7 +217,7 @@ viewport.addEventListener('pointerup',e=>{
  if(!p||p.id!==e.pointerId||performance.now()-p.t>300||Math.hypot(e.clientX-p.x,e.clientY-p.y)>10||inImageMargin(e)){lastResetTap=null;return;}
  const now=performance.now();
  if(lastResetTap&&now-lastResetTap.t<350&&Math.hypot(e.clientX-lastResetTap.x,e.clientY-lastResetTap.y)<35){
- lastResetTap=null;const rect=viewport.getBoundingClientRect();animateTapZoom(full?1:Math.max(1,(mobileViewer.matches&&active===0?3840*1.5:7680)/((window.devicePixelRatio||1)*Math.max(1,viewport.clientWidth))),e.clientX-rect.left,e.clientY-rect.top);return;
+ lastResetTap=null;const rect=viewport.getBoundingClientRect();animateTapZoom(full?1:Math.max(1,(mobileViewer.matches&&active===0?3840*1.8:7680)/((window.devicePixelRatio||1)*Math.max(1,viewport.clientWidth))),e.clientX-rect.left,e.clientY-rect.top);return;
  }
  lastResetTap={x:e.clientX,y:e.clientY,t:now};
 },true);
@@ -308,7 +308,7 @@ viewport.addEventListener('pointerup',e=>{
  if(!p||p.id!==e.pointerId||Math.hypot(e.clientX-p.x,e.clientY-p.y)>5)return;
  const rect=viewport.getBoundingClientRect(),b=image.getBoundingClientRect();
  const rx=(e.clientX-b.left)/b.width,ry=(e.clientY-b.top)/b.height;
- const next=full?1:Math.max(1,(mobileViewer.matches&&active===0?3840*1.5:7680)/((window.devicePixelRatio||1)*Math.max(1,viewport.clientWidth)));
+ const next=full?1:Math.max(1,(mobileViewer.matches&&active===0?3840*1.8:7680)/((window.devicePixelRatio||1)*Math.max(1,viewport.clientWidth)));
  applyScale(next,e.clientX-rect.left,e.clientY-rect.top);
  if(next>1){const a=image.getBoundingClientRect();viewport.scrollLeft+=a.left+rx*a.width-(rect.left+viewport.clientWidth/2);viewport.scrollTop+=a.top+ry*a.height-(rect.top+viewport.clientHeight/2);}
 });
