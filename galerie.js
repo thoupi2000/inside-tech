@@ -254,6 +254,11 @@ function animateTapZoom(next,x,y){
 viewport.addEventListener('pointerdown',clearTapAnimation,true);
 dialog.addEventListener('close',clearTapAnimation);
 
+/* Xbox : fermer sur un clic dans le fond blanc en vue normale. */
+let xboxMarginTap=null;
+viewport.addEventListener('pointerdown',e=>{xboxMarginTap=active===1&&!mobileViewer.matches&&e.button===0&&!document.fullscreenElement&&!dialog.classList.contains('expanded')&&!desktopObject(e)?{id:e.pointerId,x:e.clientX,y:e.clientY}:null;},true);
+viewport.addEventListener('pointerup',e=>{const p=xboxMarginTap;xboxMarginTap=null;if(p&&p.id===e.pointerId&&Math.hypot(e.clientX-p.x,e.clientY-p.y)<5&&!desktopObject(e))dialog.close();},true);
+viewport.addEventListener('pointercancel',()=>{xboxMarginTap=null;});
 /* PC : clic sur l'image pour zoomer, sans confondre clic et déplacement. */
 const objectMasks=new Map();
 function loadObjectMask(c,v){
