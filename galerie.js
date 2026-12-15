@@ -365,7 +365,7 @@ async function startDeep(){
  if(!e.quick)return;
  if(!deepObject(e.position)){if(document.fullscreenElement===dialog)document.exitFullscreen().catch(()=>{});else if(dialog.classList.contains('expanded')){dialog.classList.remove('expanded');syncFullscreen();}else dialog.close();return;}
  if(mobileViewer.matches)return;
- const v=viewer.viewport;if(v.getZoom()>v.getHomeZoom()*1.05){v.zoomTo(v.getHomeZoom(),null,true);v.panTo(v.getHomeBounds().getCenter(),true);v.applyConstraints(true);}else v.zoomTo(v.getMaxZoom(),v.pointFromPixel(e.position,true));
+ const v=viewer.viewport;if(v.getZoom()>v.getHomeZoom()*1.05){v.zoomTo(v.getHomeZoom(),null,true);v.panTo(v.getHomeBounds().getCenter(),true);v.applyConstraints(true);}else v.zoomTo(v.getMaxZoom(),v.pointFromPixel(e.position,true),true);
  });
  viewer.addHandler('canvas-double-click',e=>{e.preventDefaultAction=true;if(!mobileViewer.matches||!deepObject(e.position))return;const v=viewer.viewport;if(v.getZoom()>v.getHomeZoom()*1.05){v.zoomTo(v.getHomeZoom(),null,true);v.panTo(v.getHomeBounds().getCenter(),true);v.applyConstraints(true);}else v.zoomTo(v.getMaxZoom(),v.pointFromPixel(e.position,true));});
  viewer.addHandler('canvas-drag',e=>{if(viewer.viewport.getZoom()<=viewer.viewport.getHomeZoom()*1.01)e.preventDefaultAction=true;});
@@ -374,5 +374,5 @@ async function startDeep(){
  }catch(e){if(generation===deepGeneration)clearDeep();}
 }
 const legacyShow=show;show=function(){legacyShow();startDeep();};
-const legacyZoom=zoom.onclick;zoom.onclick=()=>{if(!deepViewer){legacyZoom();return;}const v=deepViewer.viewport;if(v.getZoom()>v.getHomeZoom()*1.05){v.zoomTo(v.getHomeZoom(),null,true);v.panTo(v.getHomeBounds().getCenter(),true);v.applyConstraints(true);}else v.zoomTo(v.getMaxZoom());};
+const legacyZoom=zoom.onclick;zoom.onclick=()=>{if(!deepViewer){legacyZoom();return;}const v=deepViewer.viewport;if(v.getZoom()>v.getHomeZoom()*1.05){v.zoomTo(v.getHomeZoom(),null,true);v.panTo(v.getHomeBounds().getCenter(),true);v.applyConstraints(true);}else v.zoomTo(v.getMaxZoom(),null,!mobileViewer.matches);};
 dialog.addEventListener('close',clearDeep);
