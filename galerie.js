@@ -141,7 +141,7 @@ const touches=new Map();
 let pinch=null,pan=null;
 function touchCenter(){const [a,b]=touches.values();return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)};}
 viewport.addEventListener('pointerdown',e=>{
- if(!mobileViewer.matches||e.pointerType!=='touch')return;
+ if(deepViewer||!mobileViewer.matches||e.pointerType!=='touch')return;
  touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(!inImageMargin(e)||full)viewport.setPointerCapture(e.pointerId);
  if(touches.size===2){pinch=touchCenter();pan=null;}
@@ -177,6 +177,7 @@ maskImage.onload=()=>{
 };
 maskImage.src=root+'DualSense-Micro-actif/apercu-4k-transparent.webp';
 function inImageMargin(e){
+ if(deepViewer&&deepHost&&image.style.display==='none'){const b=deepHost.getBoundingClientRect();return !deepObject(new window.OpenSeadragon.Point(e.clientX-b.left,e.clientY-b.top));}
  const b=image.getBoundingClientRect();
  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)return true;
  if(!mobileViewer.matches)return false;
@@ -363,7 +364,7 @@ async function startDeep(){
  viewer.addHandler('canvas-click',e=>{
  e.preventDefaultAction=true;
  if(!e.quick)return;
- if(mobileViewer.matches)return;
+ if(mobileViewer.matches){if(!deepObject(e.position))dialog.close();return;}
  if(!deepObject(e.position)){if(document.fullscreenElement===dialog)document.exitFullscreen().catch(()=>{});else if(dialog.classList.contains('expanded')){dialog.classList.remove('expanded');syncFullscreen();}else dialog.close();return;}
  if(mobileViewer.matches)return;
  const v=viewer.viewport;if(v.getZoom()>v.getHomeZoom()*1.05){v.zoomTo(v.getHomeZoom(),null,true);v.panTo(v.getHomeBounds().getCenter(),true);v.applyConstraints(true);}else v.zoomTo(v.getMaxZoom(),v.pointFromPixel(e.position,true),true);
