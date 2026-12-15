@@ -336,15 +336,17 @@ async function startDeep(){
  const O=window.OpenSeadragon;if(!O)throw Error('Viewer unavailable');
  const base=url('zoom_files/');
  const host=document.createElement('div');deepHost=host;
- Object.assign(host.style,{position:'absolute',inset:'0',background:'#fff',zIndex:'2',touchAction:'none'});
+ Object.assign(host.style,{position:'absolute',inset:'0',background:'transparent',zIndex:'2',touchAction:'none',pointerEvents:'none',cursor:'pointer'});
  viewport.style.position='relative';viewport.append(host);
  for(const type of ['pointerdown','pointermove','pointerup','pointercancel','wheel','click','dblclick','touchstart','touchmove','touchend'])host.addEventListener(type,e=>e.stopPropagation());
- const source={width:7680,height:4320,tileSize:512,tileOverlap:1,minLevel:0,maxLevel:13,getTileUrl:(level,x,y)=>base+level+'/'+x+'_'+y+'.webp'};
+ const source=new O.DziTileSource({width:7680,height:4320,tileSize:512,tileOverlap:1,tilesUrl:base,fileFormat:'webp'});source.getTileUrl=(level,x,y)=>base+level+'/'+x+'_'+y+'.webp';
  deepViewer=O({element:host,tileSources:source,showNavigationControl:false,showNavigator:false,animationTime:0.35,blendTime:0.12,maxZoomPixelRatio:1,visibilityRatio:0.8,constrainDuringPan:true,gestureSettingsMouse:{clickToZoom:false,dblClickToZoom:false,scrollToZoom:true},gestureSettingsTouch:{clickToZoom:false,dblClickToZoom:false,pinchToZoom:true}});
  const viewer=deepViewer;
- viewer.addHandler('tile-drawn',()=>{if(viewer!==deepViewer)return;image.style.opacity='0';image.style.pointerEvents='none';info.textContent='7680 × 4320 px · HD';});
+ viewer.addHandler('tile-drawn',()=>{if(viewer!==deepViewer)return;host.style.pointerEvents='auto';host.style.background='#fff';image.style.opacity='0';image.style.pointerEvents='none';info.textContent='7680 × 4320 px · HD';});
  viewer.addHandler('open-failed',()=>{if(viewer===deepViewer)clearDeep();});
- viewer.addHandler('tile-load-failed',()=>{if(viewer===deepViewer&&image.style.opacity!=='0')clearDeep();});
+ viewer.addHandler('tile-load-failed',e=>{console.warn('Inside Tech HD tile',e.message,e.tile?.url);});setTimeout(()=>{if(viewer===deepViewer&&image.style.opacity!=='0')clearDeep();},12000);
+ viewer.addHandler('canvas-hover',e=>{host.style.cursor=deepObject(e.position)?'pointer':'default';});
+ host.addEventListener('pointermove',e=>{if(!deepViewer)return;const b=host.getBoundingClientRect();host.style.cursor=deepObject(new O.Point(e.clientX-b.left,e.clientY-b.top))?'pointer':'default';});
  viewer.addHandler('canvas-click',e=>{
  if(!e.quick)return;
  if(!deepObject(e.position)){if(document.fullscreenElement===dialog)document.exitFullscreen().catch(()=>{});else if(dialog.classList.contains('expanded')){dialog.classList.remove('expanded');syncFullscreen();}else dialog.close();return;}
