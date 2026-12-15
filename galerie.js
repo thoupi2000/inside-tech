@@ -32,7 +32,7 @@ const zoom=document.querySelector('#zoom');zoom.textContent='Zoom HD';zoom.oncli
 let drag=null;
 image.draggable=false;
 viewport.addEventListener('pointerdown',e=>{
- if(e.pointerType==='touch'||!full||e.button!==0||e.target!==image)return;
+ if(e.pointerType==='touch'||!full||e.button!==0||e.target!==image||!desktopObject(e))return;
  e.preventDefault();
  drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:viewport.scrollLeft,top:viewport.scrollTop};
  viewport.setPointerCapture(e.pointerId);
@@ -120,7 +120,7 @@ window.addEventListener('resize',()=>{if(full&&dialog.open)applyScale(scale);});
 let marginDown=false;
 function fullscreenMargin(e){
  if(document.fullscreenElement!==dialog&&!dialog.classList.contains('expanded'))return false;
- if(full||mobileViewer.matches||![viewport,dialog,image].includes(e.target))return false;
+ if(mobileViewer.matches||![viewport,dialog,image].includes(e.target))return false;
  return !desktopObject(e);
 }
 dialog.addEventListener('pointerdown',e=>{marginDown=e.button===0&&fullscreenMargin(e)?{x:e.clientX,y:e.clientY}:false;});
@@ -178,19 +178,9 @@ maskImage.src=root+'DualSense-Micro-actif/apercu-4k-transparent.webp';
 function inImageMargin(e){
  const b=image.getBoundingClientRect();
  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)return true;
- if(full||!mobileViewer.matches)return false;
- const relativeY=(e.clientY-b.top)/b.height;
- const relativeX=(e.clientX-b.left)/b.width;
- if(relativeX>0.19&&relativeX<0.81&&relativeY>0.60&&relativeY<0.96)return false;
- if(relativeY>0.90)return true;
- if(active!==0)return relativeX<0.15||relativeX>0.85||relativeY<0.08||relativeY>0.88;
- if(!silhouette)return false;
- const x=Math.floor((e.clientX-b.left)/b.width*silhouette.width),y=Math.floor((e.clientY-b.top)/b.height*silhouette.height);
- for(let dy=-5;dy<=5;dy++)for(let dx=-5;dx<=5;dx++){
- const px=x+dx,py=y+dy;
- if(px>=0&&py>=0&&px<silhouette.width&&py<silhouette.height&&silhouette.data[(py*silhouette.width+px)*4+3]>35)return false;
- }
- return true;
+ if(!mobileViewer.matches)return false;
+ return !desktopObject(e);
+
 }
 function closeZone(e){
  const v=viewport.getBoundingClientRect();
@@ -264,14 +254,34 @@ viewport.addEventListener('pointerdown',clearTapAnimation,true);
 dialog.addEventListener('close',clearTapAnimation);
 
 /* PC : clic sur l'image pour zoomer, sans confondre clic et déplacement. */
+const objectMasks=new Map();
+function loadObjectMask(c,v){
+ const key=c+':'+v;if(objectMasks.has(key))return;
+ objectMasks.set(key,null);
+ const img=new Image();img.crossOrigin='anonymous';
+ img.onload=()=>{try{
+ const canvas=document.createElement('canvas');canvas.width=960;canvas.height=540;
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0,960,540);
+ const data=ctx.getImageData(0,0,960,540).data;
+ const mask=new Uint8Array(960*540),seen=new Uint8Array(mask.length),queue=[];
+ const add=i=>{if(i<0||i>=mask.length||seen[i])return;seen[i]=1;const p=i*4;if(Math.min(data[p],data[p+1],data[p+2])>=246)queue.push(i);};
+ for(let x=0;x<960;x++){add(x);add(539*960+x);}
+ for(let y=0;y<540;y++){add(y*960);add(y*960+959);}
+ for(let k=0;k<queue.length;k++){const i=queue[k];mask[i]=1;if(i%960)add(i-1);if(i%960<959)add(i+1);add(i-960);add(i+960);}
+ objectMasks.set(key,mask);
+ }catch(e){objectMasks.delete(key);}};
+ img.onerror=()=>objectMasks.delete(key);
+ img.src=url('apercu-4k-blanc.webp',c,v);
+}
+collections.forEach((item,c)=>item.variants.forEach((_,v)=>loadObjectMask(c,v)));
 function desktopObject(e){
  const b=image.getBoundingClientRect();
  const x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
  if(x<0||x>=1||y<0||y>=1)return false;
- if(active!==0)return x>0.155&&x<0.845&&y>0.08&&y<0.90;
- if(!silhouette)return x>0.08&&x<0.92&&y>0.04&&y<0.90;
- const px=Math.floor(x*silhouette.width),py=Math.floor(y*silhouette.height);
- return silhouette.data[(py*silhouette.width+px)*4+3]>35;
+ if(active===0&&silhouette)return silhouette.data[(Math.floor(y*silhouette.height)*silhouette.width+Math.floor(x*silhouette.width))*4+3]>35;
+ const mask=objectMasks.get(active+':'+variant);
+ if(mask)return !mask[Math.floor(y*540)*960+Math.floor(x*960)];
+ return false;
 }
 image.addEventListener('pointermove',e=>{
  if(mobileViewer.matches||e.pointerType==='touch'||drag)return;
@@ -280,7 +290,7 @@ image.addEventListener('pointermove',e=>{
 image.addEventListener('pointerleave',()=>{if(!mobileViewer.matches&&!drag)image.style.cursor='';});
 let desktopTap=null;
 viewport.addEventListener('pointerdown',e=>{
- if(mobileViewer.matches||e.pointerType==='touch'||e.button!==0||fullscreenMargin(e)||(!full&&(e.target!==image||!desktopObject(e))))return;
+ if(mobileViewer.matches||e.pointerType==='touch'||e.button!==0||fullscreenMargin(e)||e.target!==image||!desktopObject(e))return;
  desktopTap={id:e.pointerId,x:e.clientX,y:e.clientY};
 },true);
 viewport.addEventListener('pointermove',e=>{
