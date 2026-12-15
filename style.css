@@ -245,3 +245,6 @@ dialog .viewer-controls{gap:10px}
  dialog .viewer-controls{grid-row:3;grid-column:1;min-width:0;position:relative;inset:auto!important;z-index:10;opacity:1!important;visibility:visible!important;pointer-events:auto!important;background:#fff;overflow:visible}
  dialog .viewer-head{position:relative;inset:auto!important;z-index:10;opacity:1!important;pointer-events:auto!important}
 }
+
+/* Mobile : contenir les aperçus agrandis sans bloquer le déplacement HD. */
+@media(max-width:700px){html,body{max-width:100%;overflow-x:clip}#gallery{grid-template-columns:minmax(0,1fr)}#gallery .card{min-width:0;max-width:100%;overflow:hidden}#gallery .card-preview{max-width:100%}#gallery .card-details{min-width:0} .top,.section-head,footer.wrap{flex-wrap:wrap}}
