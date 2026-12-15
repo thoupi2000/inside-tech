@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1545" height="1195" viewBox="474 388 1545 1195" role="img" aria-labelledby="xb01-sb-icon-titre">
+  <title id="xb01-sb-icon-titre">Xbox 2001 — emblème seul pour fond sombre</title>
+  <metadata>Microsoft · https://commons.wikimedia.org/wiki/File:Xbox_2001_(Black).svg</metadata>
+  <defs>
+    <linearGradient id="xb01-sb-icon-degrade-face-gauche" gradientUnits="userSpaceOnUse" x1="919.647" y1="1619.542" x2="961.861" y2="1661.756" gradientTransform="matrix(13.1704 0 0 -13.1704 -11494.916 22539.5176)">
+      <stop offset="0.17" stop-color="#C9CA02"/>
+      <stop offset="0.418" stop-color="#C8C903"/>
+      <stop offset="0.578" stop-color="#BFC705"/>
+      <stop offset="0.713" stop-color="#B3C30C"/>
+      <stop offset="0.834" stop-color="#A0BD13"/>
+      <stop offset="0.944" stop-color="#8AB61E"/>
+      <stop offset="1" stop-color="#7CB224"/>
+    </linearGradient>
+    <linearGradient id="xb01-sb-icon-degrade-face-droite" gradientUnits="userSpaceOnUse" x1="971.978" y1="1661.6992" x2="1014.01" y2="1619.6672" gradientTransform="matrix(13.1704 0 0 -13.1704 -11494.916 22539.5176)">
+      <stop offset="0" stop-color="#537E18"/>
+      <stop offset="0.077" stop-color="#66971D"/>
+      <stop offset="0.151" stop-color="#75AB20"/>
+      <stop offset="0.192" stop-color="#7CB224"/>
+      <stop offset="0.197" stop-color="#81B321"/>
+      <stop offset="0.229" stop-color="#95BA17"/>
+      <stop offset="0.266" stop-color="#A9C010"/>
+      <stop offset="0.309" stop-color="#B8C509"/>
+      <stop offset="0.362" stop-color="#C2C805"/>
+      <stop offset="0.437" stop-color="#C6CA02"/>
+      <stop offset="0.644" stop-color="#C9CA02"/>
+    </linearGradient>
+    <linearGradient id="xb01-sb-icon-degrade-pointe-droite" gradientUnits="userSpaceOnUse" x1="968.3818" y1="1630.6982" x2="1011.9058" y2="1587.1743" gradientTransform="matrix(13.1704 0 0 -13.1704 -11494.916 22539.5176)">
+      <stop offset="0" stop-color="#568118"/>
+      <stop offset="0.226" stop-color="#7CB224"/>
+      <stop offset="0.259" stop-color="#84B421"/>
+      <stop offset="0.379" stop-color="#9DBC16"/>
+      <stop offset="0.507" stop-color="#B0C20D"/>
+      <stop offset="0.644" stop-color="#BDC707"/>
+      <stop offset="0.798" stop-color="#C8C903"/>
+      <stop offset="1" stop-color="#C9CA02"/>
+    </linearGradient>
+    <linearGradient id="xb01-sb-icon-degrade-pointe-gauche" gradientUnits="userSpaceOnUse" x1="965.7939" y1="1630.3408" x2="922.27" y2="1586.8168" gradientTransform="matrix(13.1704 0 0 -13.1704 -11494.916 22539.5176)">
+      <stop offset="0" stop-color="#497014"/>
+      <stop offset="0.271" stop-color="#7CB224"/>
+      <stop offset="0.316" stop-color="#8AB61E"/>
+      <stop offset="0.409" stop-color="#A0BD14"/>
+      <stop offset="0.511" stop-color="#B3C30C"/>
+      <stop offset="0.623" stop-color="#BFC705"/>
+      <stop offset="0.756" stop-color="#C8C903"/>
+      <stop offset="0.961" stop-color="#C9CA02"/>
+    </linearGradient>
+    <linearGradient id="xb01-sb-icon-degrade-biseau-haut-gauche" gradientUnits="userSpaceOnUse" x1="917.396" y1="1669.5459" x2="950.475" y2="1669.5459" gradientTransform="matrix(13.1704 0 0 -13.1704 -11494.916 22539.5176)">
+      <stop offset="0" stop-color="#000000"/>
+      <stop offset="0" stop-color="#7A9347"/>
+      <stop offset="0.234" stop-color="#677E40"/>
+      <stop offset="0.575" stop-color="#516334"/>
+      <stop offset="0.842" stop-color="#42502B"/>
+      <stop offset="1" stop-color="#3B4928"/>
+    </linearGradient>
+    <linearGradient id="xb01-sb-icon-degrade-biseau-haut-droit" gradientUnits="userSpaceOnUse" x1="966.9434" y1="1668.5449" x2="1009.1119" y2="1668.5449" gradientTransform="matrix(13.1704 0 0 -13.1704 -11494.916 22539.5176)">
+      <stop offset="0" stop-color="#455032"/>
+      <stop offset="1" stop-color="#6F8742"/>
+    </linearGradient>
+    <linearGradient id="xb01-sb-icon-degrade-biseau-bas-droit" gradientUnits="userSpaceOnUse" x1="981.2402" y1="1618.5029" x2="1029.5591" y2="1618.5029" gradientTransform="matrix(13.1704 0 0 -13.1704 -11494.916 22539.5176)">
+      <stop offset="0" stop-color="#3F4A30"/>
+      <stop offset="0.165" stop-color="#465334"/>
+      <stop offset="0.46" stop-color="#58683D"/>
+      <stop offset="0.847" stop-color="#6F8644"/>
+      <stop offset="1" stop-color="#7A9347"/>
+    </linearGradient>
+    <linearGradient id="xb01-sb-icon-degrade-biseau-bas-gauche" gradientUnits="userSpaceOnUse" x1="897.2402" y1="1618.0293" x2="943.2042" y2="1618.0293" gradientTransform="matrix(13.1704 0 0 -13.1704 -11494.916 22539.5176)">
+      <stop offset="0" stop-color="#61911D"/>
+      <stop offset="1" stop-color="#5B7236"/>
+    </linearGradient>
+  </defs>
+  <g id="xb01-sb-icon-embleme">
+    <path id="xb01-sb-icon-raccord" fill="url(#xb01-sb-icon-degrade-face-gauche)" d="M1241 692 L1256 726 V988 L1241 1004 L1226 988 V726 Z"/>
+    <path id="xb01-sb-icon-face-gauche" fill="url(#xb01-sb-icon-degrade-face-gauche)" d="M689.77753 477.93234C818.55463 563.94849 993.90088 645.44519 1215.8367 723.79816L1241.2679 735.68402L1241.2681 1005.8113L1240.833 1005.426C1150.6251 1094.6508 1055.5199 1178.9724 955.27881 1258.3982L809.1712 1258.9271C884.46912 1160.4119 964.91309 1045.5758 1050.406 914.32599L1051.3446 861L1054.511 848.36914L871.82599 671.755C805.85498 605.77197 750.026 549.95502 706.38 501.23801C697.97516 492.21964 689.63818 483.14084 681.36853 474.00223L689.77753 477.93234Z"/>
+    <path id="xb01-sb-icon-face-droite" fill="url(#xb01-sb-icon-degrade-face-droite)" d="M1292.8552 711.21826C1519.7284 616.81268 1680.7665 540.86676 1776.205 483.38123L1782.3755 480.47263C1614.8313 660.94098 1497.0524 783.43713 1429.0378 847.31494L1432.38 860L1434.238 911.12604C1516.8805 1030.0028 1603.0011 1146.037 1692.241 1259.4039L1552.4866 1259.4039C1443.1204 1177.1134 1339.2283 1092.5878 1240.9519 1005.5314L1240.9519 735.68396L1292.8552 711.21826Z"/>
+    <path id="xb01-sb-icon-pointe-droite" fill="url(#xb01-sb-icon-degrade-pointe-droite)" d="M1434.194 909.72687L1434.238 911.12604C1572.3657 1109.8154 1720.2098 1300.5636 1876.0944 1484.1904C1881.2594 1487.5143 1886.4607 1490.8513 1891.6982 1494.2017L1892.082 1494.692L1892.082 1496.3649C1881.5673 1489.6475 1871.1979 1482.9829 1860.974 1476.3721C1708.9358 1376.1578 1565.6095 1272.7347 1431.29 1165.4882L1431.29 906.01703L1434.194 909.72687Z"/>
+    <path id="xb01-sb-icon-pointe-gauche" fill="url(#xb01-sb-icon-degrade-pointe-gauche)" d="M592.73206 1508.8501C595.17694 1507.3503 597.61273 1505.8523 600.03949 1504.356C729.58002 1372.4294 879.95856 1175.9991 1050.406 914.32599L1050.4127 913.88983L1053.524 909.91498L1053.524 1177.5902C920.95691 1290.7579 778.9165 1394.749 626.79102 1489.582C615.63879 1496.5812 604.28625 1503.6154 592.73206 1510.6885L592.73206 1508.8501Z"/>
+    <path id="xb01-sb-icon-biseau-haut-gauche" fill="url(#xb01-sb-icon-degrade-biseau-haut-gauche)" d="M609.69739 391.31116C633.95105 420.5209 658.82483 449.1828 684.33728 477.27716C818.4328 567.90704 1004.0732 653.51294 1241.282 735.69702L1241.282 689.83917L1240.8721 689.99597C1133.2841 648.40295 1061.228 619.98199 1027.723 606.77197C943.49902 573.29199 872.44501 541.828 812.57202 511.37799C735.55731 473.3707 669.8288 434.15723 615.38623 393.97421L609.69739 391.31116Z"/>
+    <path id="xb01-sb-icon-biseau-haut-droit" fill="url(#xb01-sb-icon-degrade-biseau-haut-droit)" d="M1860.5731 395.9541C1816.8018 428.34506 1761.8795 461.51752 1695.593 495.15302C1591.047 549.95502 1439.812 613.89697 1240.8721 689.99597L1240.7885 689.96362L1240.912 735.68304C1496.595 630.73175 1675.4456 547.31787 1777.7607 485.44226C1804.1196 457.06287 1831.7236 427.23264 1860.5731 395.9541Z"/>
+    <path id="xb01-sb-icon-biseau-bas-droit" fill="url(#xb01-sb-icon-degrade-biseau-bas-droit)" d="M2015.8821 1573.7495C1892.3815 1452.6572 1781.9824 1328.4531 1682.766 1200.532C1616.8231 1115.3345 1532.6775 997.68738 1429.2362 847.60278L1431.238 911.12604C1569.3657 1109.8154 1717.2098 1300.5636 1873.0944 1484.1904C1917.9523 1513.0576 1965.548 1542.9293 2015.8821 1573.7495Z"/>
+    <path id="xb01-sb-icon-biseau-bas-gauche" fill="url(#xb01-sb-icon-degrade-biseau-bas-gauche)" d="M679.98602 1360.9211C607.33942 1447.0201 541.37494 1517.5262 481.50674 1572.715L476.01309 1579.6609C520.83856 1553.9911 563.16296 1528.9442 603.03949 1504.356C732.58002 1372.4294 882.95856 1175.9991 1053.406 914.32599L1054.4176 848.51282C926.55371 1045.3361 802.75714 1215.8064 679.98602 1360.9211Z"/>
+  </g>
+</svg>
