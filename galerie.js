@@ -61,13 +61,13 @@ function applyScale(next,x=viewport.clientWidth/2,y=viewport.clientHeight/2){
  const oldW=image.offsetWidth||1,oldH=image.offsetHeight||1;
  const vr=viewport.getBoundingClientRect(),ir=image.getBoundingClientRect();
  const rx=mobileViewer.matches?(vr.left+x-ir.left)/oldW:(viewport.scrollLeft+x)/oldW,ry=mobileViewer.matches?(vr.top+y-ir.top)/oldH:(viewport.scrollTop+y)/oldH;
- const was=full;const maxScale=Math.max(1,(mobileViewer.matches?(active===1?3840*2.6:3840*2):7680)/((window.devicePixelRatio||1)*Math.max(1,viewport.clientWidth)));scale=Math.max(1,Math.min(maxScale,next));full=scale>1;
- viewport.classList.toggle('zoomed',full);image.style.width=full?Math.min(scale*viewport.clientWidth,(mobileViewer.matches&&active===1?3840*2.6:7680)/(window.devicePixelRatio||1))+'px':'';
+ const baseWidth=viewport.clientWidth*(mobileViewer.matches&&active===1?1.21:1);const was=full;const maxScale=Math.max(1,(mobileViewer.matches?(active===1?3840*2.6:3840*2):7680)/((window.devicePixelRatio||1)*Math.max(1,viewport.clientWidth)));scale=Math.max(1,Math.min(maxScale,next));if(mobileViewer.matches&&scale<=1.015)scale=1;full=scale>1;
+ viewport.classList.toggle('zoomed',full);image.style.width=full?Math.min(scale*baseWidth,(mobileViewer.matches&&active===1?3840*2.6:7680)/(window.devicePixelRatio||1))+'px':'';
  zoom.setAttribute('aria-pressed',String(full));zoom.textContent=full?'Réinitialiser':'Zoom HD';
  if(was!==full)show();
  const pad=mobileViewer.matches&&full?viewport.clientHeight/2:0;
  viewport.style.paddingBlock=pad?pad+'px':'';
- if(full){viewport.scrollLeft=rx*image.offsetWidth-x;viewport.scrollTop=pad+ry*image.offsetHeight-y;}else viewport.scrollTo(0,0);
+ if(full){viewport.scrollLeft=rx*image.offsetWidth-x;viewport.scrollTop=pad+ry*image.offsetHeight-y;}else{viewport.scrollLeft=0;viewport.scrollTop=0;}
 }
 zoom.onclick=()=>{
  if(full){applyScale(1);return;}
@@ -115,7 +115,7 @@ saveOriginal.onclick=async()=>{
 
 /* Maintenir la limite native lors des changements de taille ou de plein écran */
 new ResizeObserver(()=>{if(full&&dialog.open&&!mobileViewer.matches&&!deepViewer)applyScale(scale);}).observe(viewport);
-window.addEventListener('resize',()=>{if(full&&dialog.open)applyScale(scale);});
+window.addEventListener('resize',()=>{if(dialog.open&&!deepViewer){if(full)applyScale(scale);else if(mobileViewer.matches)applyScale(1);}});
 
 /* Cliquer dans la marge du plein écran revient à la visionneuse normale. */
 let marginDown=false;
@@ -156,7 +156,7 @@ viewport.addEventListener('pointermove',e=>{
  pinch=p;
  }else if(touches.size===1&&pan&&full){viewport.scrollLeft+=pan.x-e.clientX;viewport.scrollTop+=pan.y-e.clientY;pan={x:e.clientX,y:e.clientY};}
 });
-function endTouch(e){if(!touches.delete(e.pointerId))return;pinch=null;pan=touches.size===1?[...touches.values()][0]:null;}
+function endTouch(e){if(!touches.delete(e.pointerId))return;pinch=null;pan=touches.size===1?[...touches.values()][0]:null;if(!touches.size&&mobileViewer.matches&&!full){applyScale(1);viewport.scrollLeft=0;viewport.scrollTop=0;}}
 for(const event of ['pointerup','pointercancel','lostpointercapture'])viewport.addEventListener(event,endTouch);
 dialog.addEventListener('close',()=>{touches.clear();pinch=null;pan=null;});
 
