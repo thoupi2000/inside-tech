@@ -268,7 +268,8 @@ function desktopObject(e){
  const b=image.getBoundingClientRect();
  const x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;
  if(x<0||x>=1||y<0||y>=1)return false;
- if(active!==0||!silhouette)return x>0.08&&x<0.92&&y>0.04&&y<0.90;
+ if(active!==0)return x>0.155&&x<0.845&&y>0.08&&y<0.90;
+ if(!silhouette)return x>0.08&&x<0.92&&y>0.04&&y<0.90;
  const px=Math.floor(x*silhouette.width),py=Math.floor(y*silhouette.height);
  return silhouette.data[(py*silhouette.width+px)*4+3]>35;
 }
