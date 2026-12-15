@@ -276,3 +276,5 @@ dialog .viewer-controls{gap:10px}
 
 /* Largeur stable du bouton rétro/moderne sur mobile. */
 @media (hover:none), (pointer:coarse){#gallery .card-details .downloads>.download{box-sizing:border-box;width:100px;min-width:100px;max-width:100px;flex:0 0 100px;text-align:center;white-space:nowrap}}
+
+@media(max-width:700px){dialog.xbox-mobile-fit .viewport:not(.zoomed){position:relative;overflow:clip}dialog.xbox-mobile-fit .viewport:not(.zoomed) img{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;width:121%;max-width:none;height:auto;max-height:none}}
