@@ -2,7 +2,7 @@ const root='https://pub-2916889a5e2b4feba86217bc09133622.r2.dev/Galerie/';
 const gallery=document.querySelector('#gallery'), dialog=document.querySelector('dialog'), image=document.querySelector('#large-image'), viewport=dialog.querySelector('.viewport');
 const collections=[
  {title:'Manette DualSense',label:'État du micro',variants:[['Micro activé','DualSense-Micro-actif'],['Micro coupé','- DualSense-Micro-coupe']]},
- {title:'Manette Xbox One',label:'Version',variants:[['Precision','Xbox-One-Precision'],['Precision LED','Xbox-One-Precision-LED']]}
+ {title:'Manette Xbox One',label:'Version',variants:[['LED éteinte','Xbox-One-Precision'],['LED allumée','Xbox-One-Precision-LED']]}
 ];
 let active=0,variant=0,full=false,background='blanc';
 const mobileViewer=matchMedia('(max-width:700px)');
@@ -106,7 +106,7 @@ saveOriginal.onclick=async()=>{
   const blob=await response.blob();
   if(!blob.type.startsWith('image/png'))throw new Error('Format inattendu');
   const objectURL=URL.createObjectURL(blob),a=document.createElement('a');
-  a.href=objectURL;a.download=(c===0?'DualSense-Micro-'+(v?'coupe':'actif'):collections[c].variants[v][1])+'-'+b+'-8K.png';
+  a.href=objectURL;a.download=(c===0?'Manette-DualSense-Micro-'+(v?'coupe':'actif'):'Manette-Xbox-One-LED-'+(v?'allumee':'eteinte'))+'.png';
   dialog.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(objectURL),60000);
  }catch(e){alert('Le téléchargement du PNG a échoué. Réessaie dans un instant.');}
  finally{saveOriginal.disabled=false;saveOriginal.textContent='Télécharger';}
