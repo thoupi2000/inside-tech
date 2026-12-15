@@ -17,7 +17,7 @@ const cards=collections.map((item,c)=>{
  const preview=card.querySelector('img');preview.style.pointerEvents='none';if(c===0){preview.style.transform='scale(0.967)';preview.style.transformOrigin='center center';}if(c===1){preview.style.transform='translate(0.5%, 2.4%) scale(1.10)';preview.style.transformOrigin='center center';card.querySelector('.card-details').style.transform='none';card.querySelector('.card-preview').style.overflow='visible';}fallback(preview,'apercu-4k-blanc.webp',c,0);
  select.onchange=()=>{fallback(preview,'apercu-4k-blanc.webp',c,Number(select.value));if(dialog.open&&active===c){variant=Number(select.value);show();}};
  const launch=()=>{active=c;variant=Number(select.value);open();};
- card.querySelector('button').onclick=launch;card.querySelector('.download').onclick=launch;gallery.append(card);return {card,select,preview};
+ const previewButton=card.querySelector('.card-preview');const hit=e=>{const b=preview.getBoundingClientRect();const x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;if(x<0||x>=1||y<0||y>=1)return false;const mask=objectMasks.get(c+':'+Number(select.value));return !!mask&&!mask[Math.floor(y*540)*960+Math.floor(x*960)];};previewButton.onclick=e=>{if(e.detail===0||hit(e))launch();};previewButton.addEventListener('pointermove',e=>{previewButton.style.cursor=hit(e)?'pointer':'default';});card.querySelector('.download').onclick=launch;gallery.append(card);return {card,select,preview};
 });
 document.querySelector('#empty-gallery').hidden=true;
 const controls=document.querySelector('#viewer-download');controls.innerHTML='<div class="downloads"><select aria-label="Version"></select></div>';
