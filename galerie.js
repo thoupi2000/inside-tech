@@ -333,8 +333,8 @@ function deepObject(position){
  const p=deepViewer.viewport.pointFromPixel(position,true),t=deepViewer.viewport.viewportToImageCoordinates(p);
  const x=t.x/7680,y=t.y/4320;
  if(x<0||x>=1||y<0||y>=1)return false;
- if(silhouette)return silhouette.data[(Math.floor(y*silhouette.height)*silhouette.width+Math.floor(x*silhouette.width))*4+3]>35;
- const mask=objectMasks.get('0:'+variant);return mask?!mask[Math.floor(y*540)*960+Math.floor(x*960)]:true;
+ if(active===0&&silhouette)return silhouette.data[(Math.floor(y*silhouette.height)*silhouette.width+Math.floor(x*silhouette.width))*4+3]>35;
+ const mask=objectMasks.get(active+':'+variant);return mask?!mask[Math.floor(y*540)*960+Math.floor(x*960)]:false;
 }
 function deepSwitch(viewer,key){const items=viewer.insideVariants;if(!items)return;const item=items[key];if(!item||!item.getFullyLoaded())return;item.setOpacity(1);viewer.world.setItemIndex(item,viewer.world.getItemCount()-1);for(const k of Object.keys(items))if(k!==key){items[k].setPreload(!mobileViewer.matches);items[k].setOpacity(mobileViewer.matches?0:1);}}
 function preloadDeepVariant(viewer,key){const O=window.OpenSeadragon,base=url('zoom_files/',active,Number(key));const source=new O.DziTileSource({width:7680,height:4320,tileSize:512,tileOverlap:1,tilesUrl:base,fileFormat:'webp'});source.getTileUrl=(level,x,y)=>base+level+'/'+x+'_'+y+'.webp';viewer.addTiledImage({tileSource:source,x:0,y:0,width:1,opacity:0,preload:true,success:({item})=>{if(viewer!==deepViewer)return;viewer.insideVariants[key]=item;item.setPreload(!mobileViewer.matches||deepKey===key);item.addHandler('fully-loaded-change',()=>{if(viewer===deepViewer&&deepKey===key)deepSwitch(viewer,key);});if(deepKey===key)deepSwitch(viewer,key);}});}
