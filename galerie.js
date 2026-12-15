@@ -10,10 +10,10 @@ const preview=card.querySelector('img');
 function fallback(img,file){if(img.getAttribute('src')===url(file))return;img.onerror=()=>{img.onerror=null;if(variant===1)img.src=root+'DualSense-Micro-coupe/'+file;};img.src=url(file);}
 function refresh(){fallback(preview,'apercu-4k-blanc.webp');if(dialog.open)show();}
 card.querySelector('select').onchange=e=>{variant=Number(e.target.value);refresh();};
-const controls=document.querySelector('#viewer-download');controls.innerHTML='<div class="downloads"><select aria-label="Micro"><option value="0">Micro activé</option><option value="1">Micro coupé</option></select><select aria-label="Fond"><option value="blanc">Fond blanc</option><option value="transparent">Fond transparent</option></select></div>';
-const [micro,fond]=controls.querySelectorAll('select');
-function show(){micro.value=variant;fond.value=background;const file=background+'.png';fallback(image,full&&!mobileViewer.matches?file:'apercu-4k-'+background+'.webp');document.querySelector('#planche-title').textContent='Manette DualSense · '+variants[variant][0];}
-micro.onchange=()=>{variant=Number(micro.value);card.querySelector('select').value=variant;refresh();};fond.onchange=()=>{background=fond.value;show();};
+const controls=document.querySelector('#viewer-download');controls.innerHTML='<div class="downloads"><select aria-label="Micro"><option value="0">Micro activé</option><option value="1">Micro coupé</option></select></div>';
+const micro=controls.querySelector('select');
+function show(){micro.value=variant;const file=background+'.png';fallback(image,full&&!mobileViewer.matches?file:'apercu-4k-'+background+'.webp');document.querySelector('#planche-title').textContent='Manette DualSense · '+variants[variant][0];}
+micro.onchange=()=>{variant=Number(micro.value);card.querySelector('select').value=variant;refresh();};
 function open(){full=false;background='blanc';viewport.classList.remove('zoomed');document.querySelector('#zoom').setAttribute('aria-pressed','false');dialog.showModal();show();}
 card.querySelector('button').onclick=open;card.querySelector('.download').onclick=open;
 for(const id of ['prev','next'])document.querySelector('#'+id).hidden=true;
@@ -46,7 +46,7 @@ dialog.addEventListener('close',()=>{stopDrag();outsideDown=false;});
 /* Pearl viewer controls */
 let scale=1;
 const info=document.createElement('span');info.className='image-info';document.querySelector('.viewer-controls').prepend(info);
-function updateInfo(){if(mobileViewer.matches){info.textContent='3840 × 2160 px · WebP · '+(variant?'860':'859')+' Ko';return;}info.textContent='7680 × 4320 px · PNG · '+(background==='transparent'?'35,13':'30,9')+' Mo';}
+function updateInfo(){if(mobileViewer.matches){info.textContent='3840 × 2160 px · WebP · '+(variant?'860':'859')+' Ko';return;}info.textContent='7680 × 4320 px · PNG · '+'30,9'+' Mo';}
 image.addEventListener('load',updateInfo);
 function applyScale(next,x=viewport.clientWidth/2,y=viewport.clientHeight/2){
  const oldW=image.offsetWidth||1,oldH=image.offsetHeight||1;
@@ -68,11 +68,11 @@ zoom.onclick=()=>{
  viewport.scrollTop+=b.top+b.height/2-(v.top+viewport.clientHeight/2);
 };
 viewport.addEventListener('wheel',e=>{e.preventDefault();const r=viewport.getBoundingClientRect();applyScale(scale*(e.deltaY<0?1.18:1/1.18),e.clientX-r.left,e.clientY-r.top);},{passive:false});
-const oldShow=show;show=function(){viewport.classList.toggle('checker',background==='transparent');oldShow();syncButtons();};
+const oldShow=show;show=function(){viewport.classList.remove('checker');oldShow();syncButtons();};
 const groups=[];
 function buttonsFor(select){const group=document.createElement('div');group.className='pearl-options';group.setAttribute('role','group');group.setAttribute('aria-label',select.getAttribute('aria-label')||'Options');for(const opt of select.options){const b=document.createElement('button');b.type='button';b.textContent=opt.text; b.onclick=()=>{select.value=opt.value;select.dispatchEvent(new Event('change'));syncButtons();};group.append(b);}select.hidden=true;select.after(group);groups.push([select,group]);}
 function syncButtons(){for(const [s,g] of groups)Array.from(g.children).forEach((b,i)=>b.setAttribute('aria-pressed',String(s.options[i].value===s.value)));}
-[card.querySelector('select'),micro,fond].forEach(buttonsFor);syncButtons();
+[card.querySelector('select'),micro].forEach(buttonsFor);syncButtons();
 const fs=document.createElement('button');fs.type='button';fs.textContent='Plein écran';document.querySelector('.viewer-head').insertBefore(fs,document.querySelector('.viewer-head form'));
 fs.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await dialog.requestFullscreen();}catch(e){dialog.classList.toggle('expanded');syncFullscreen();}};
 function syncFullscreen(){fs.hidden=document.fullscreenElement===dialog||dialog.classList.contains('expanded');fs.style.display=fs.hidden?'none':'';}
