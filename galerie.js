@@ -22,7 +22,7 @@ const cards=collections.map((item,c)=>{
 document.querySelector('#empty-gallery').hidden=true;
 const controls=document.querySelector('#viewer-download');controls.innerHTML='<div class="downloads"><select aria-label="Version"></select></div>';
 const micro=controls.querySelector('select');
-function show(){micro.value=String(variant);const file='blanc.png';fallback(image,full&&!mobileViewer.matches?file:'apercu-4k-blanc.webp');document.querySelector('#planche-title').textContent=collections[active].title+' · '+collections[active].variants[variant][0];image.alt=collections[active].title;}
+function show(){dialog.classList.toggle('xbox-mobile-fit',active===1);micro.value=String(variant);const file='blanc.png';fallback(image,full&&!mobileViewer.matches?file:'apercu-4k-blanc.webp');document.querySelector('#planche-title').textContent=collections[active].title+' · '+collections[active].variants[variant][0];image.alt=collections[active].title;}
 micro.onchange=()=>{variant=Number(micro.value);const c=cards[active];c.select.value=String(variant);fallback(c.preview,'apercu-4k-blanc.webp',active,variant);show();};
 function open(){full=false;background='blanc';micro.replaceChildren(...collections[active].variants.map(([label],i)=>new Option(label,String(i))));rebuildViewerButtons();viewport.classList.remove('zoomed');document.querySelector('#zoom').setAttribute('aria-pressed','false');dialog.showModal();show();}
 for(const id of ['prev','next'])document.querySelector('#'+id).hidden=true;
