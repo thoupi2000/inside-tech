@@ -308,3 +308,53 @@ viewport.addEventListener('pointerup',e=>{
 });
 viewport.addEventListener('pointercancel',()=>{desktopTap=null;});
 dialog.addEventListener('close',()=>{desktopTap=null;});
+
+/* DualSense : pyramide HD, avec repli vers la visionneuse originale. */
+let deepViewer=null,deepGeneration=0,deepHost=null,deepKey=null;
+const deepScript=new Promise((resolve,reject)=>{
+ const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/openseadragon@5.0.1/build/openseadragon/openseadragon.min.js';script.onload=resolve;script.onerror=reject;document.head.append(script);
+});deepScript.catch(()=>{});
+function clearDeep(){
+ deepGeneration++;deepKey=null;
+ if(deepViewer){deepViewer.destroy();deepViewer=null;}
+ if(deepHost){deepHost.remove();deepHost=null;}
+ image.style.opacity='';image.style.pointerEvents='';
+}
+function deepObject(position){
+ if(!deepViewer)return false;
+ const p=deepViewer.viewport.pointFromPixel(position,true),t=deepViewer.viewport.viewportToImageCoordinates(p);
+ const x=t.x/7680,y=t.y/4320;
+ if(x<0||x>=1||y<0||y>=1)return false;
+ if(silhouette)return silhouette.data[(Math.floor(y*silhouette.height)*silhouette.width+Math.floor(x*silhouette.width))*4+3]>35;
+ const mask=objectMasks.get('0:'+variant);return mask?!mask[Math.floor(y*540)*960+Math.floor(x*960)]:true;
+}
+async function startDeep(){
+ if(active!==0||!dialog.open){clearDeep();return;}
+ const key=String(variant);if(deepKey===key)return;
+ clearDeep();deepKey=key;const generation=deepGeneration;
+ try{await deepScript;if(generation!==deepGeneration||!dialog.open||active!==0)return;
+ const O=window.OpenSeadragon;if(!O)throw Error('Viewer unavailable');
+ const base=url('zoom_files/');
+ const host=document.createElement('div');deepHost=host;
+ Object.assign(host.style,{position:'absolute',inset:'0',background:'#fff',zIndex:'2',touchAction:'none'});
+ viewport.style.position='relative';viewport.append(host);
+ for(const type of ['pointerdown','pointermove','pointerup','pointercancel','wheel','click','dblclick','touchstart','touchmove','touchend'])host.addEventListener(type,e=>e.stopPropagation());
+ const source=new O.DziTileSource({width:7680,height:4320,tileSize:512,tileOverlap:1,tilesUrl:base,fileFormat:'webp'});
+ deepViewer=O({element:host,tileSources:source,showNavigationControl:false,showNavigator:false,animationTime:0.35,blendTime:0.12,maxZoomPixelRatio:1,visibilityRatio:0.8,constrainDuringPan:true,gestureSettingsMouse:{clickToZoom:false,dblClickToZoom:false,scrollToZoom:true},gestureSettingsTouch:{clickToZoom:false,dblClickToZoom:false,pinchToZoom:true}});
+ const viewer=deepViewer;
+ viewer.addHandler('open',()=>{if(viewer!==deepViewer)return;image.style.opacity='0';image.style.pointerEvents='none';info.textContent='7680 × 4320 px · HD';});
+ viewer.addHandler('open-failed',()=>{if(viewer===deepViewer)clearDeep();});
+ viewer.addHandler('tile-load-failed',()=>{if(viewer===deepViewer&&image.style.opacity!=='0')clearDeep();});
+ viewer.addHandler('canvas-click',e=>{
+ if(!e.quick)return;
+ if(!deepObject(e.position)){if(document.fullscreenElement===dialog)document.exitFullscreen().catch(()=>{});else if(dialog.classList.contains('expanded')){dialog.classList.remove('expanded');syncFullscreen();}else dialog.close();return;}
+ if(mobileViewer.matches)return;
+ const v=viewer.viewport;if(v.getZoom()>v.getHomeZoom()*1.05)v.goHome();else v.zoomTo(v.getMaxZoom(),v.pointFromPixel(e.position));
+ });
+ viewer.addHandler('canvas-double-click',e=>{if(!mobileViewer.matches||!deepObject(e.position))return;const v=viewer.viewport;if(v.getZoom()>v.getHomeZoom()*1.05)v.goHome();else v.zoomTo(v.getMaxZoom(),v.pointFromPixel(e.position));});
+ viewer.addHandler('zoom',()=>{if(viewer!==deepViewer)return;const v=viewer.viewport;const z=v.getZoom()>v.getHomeZoom()*1.05;zoom.textContent=z?'Réinitialiser':'Zoom HD';zoom.setAttribute('aria-pressed',String(z));});
+ }catch(e){if(generation===deepGeneration)clearDeep();}
+}
+const legacyShow=show;show=function(){legacyShow();startDeep();};
+const legacyZoom=zoom.onclick;zoom.onclick=()=>{if(!deepViewer){legacyZoom();return;}const v=deepViewer.viewport;if(v.getZoom()>v.getHomeZoom()*1.05)v.goHome();else v.zoomTo(v.getMaxZoom());};
+dialog.addEventListener('close',clearDeep);
