@@ -318,7 +318,7 @@ function clearDeep(){
  deepGeneration++;deepKey=null;
  if(deepViewer){deepViewer.destroy();deepViewer=null;}
  if(deepHost){deepHost.remove();deepHost=null;}
- image.style.opacity='';image.style.pointerEvents='';
+ image.style.opacity='';image.style.pointerEvents='';image.style.display='';viewport.style.overflow='';
 }
 function deepObject(position){
  if(!deepViewer)return false;
@@ -337,12 +337,13 @@ async function startDeep(){
  const base=url('zoom_files/');
  const host=document.createElement('div');deepHost=host;
  Object.assign(host.style,{position:'absolute',inset:'0',background:'transparent',zIndex:'2',touchAction:'none',pointerEvents:'none',cursor:'pointer'});
- viewport.style.position='relative';viewport.append(host);
+ viewport.style.position='relative';viewport.append(host);host.style.visibility='hidden';
  for(const type of ['pointerdown','pointermove','pointerup','pointercancel','wheel','click','dblclick','touchstart','touchmove','touchend'])host.addEventListener(type,e=>e.stopPropagation());
  const source=new O.DziTileSource({width:7680,height:4320,tileSize:512,tileOverlap:1,tilesUrl:base,fileFormat:'webp'});source.getTileUrl=(level,x,y)=>base+level+'/'+x+'_'+y+'.webp';
  deepViewer=O({element:host,tileSources:source,showNavigationControl:false,showNavigator:false,animationTime:0.35,blendTime:0.12,maxZoomPixelRatio:1,visibilityRatio:0.8,constrainDuringPan:true,gestureSettingsMouse:{clickToZoom:false,dblClickToZoom:false,scrollToZoom:true},gestureSettingsTouch:{clickToZoom:false,dblClickToZoom:false,pinchToZoom:true}});
  const viewer=deepViewer;
- viewer.addHandler('tile-drawn',()=>{if(viewer!==deepViewer)return;host.style.pointerEvents='auto';host.style.background='#fff';image.style.opacity='0';image.style.pointerEvents='none';info.textContent='7680 × 4320 px · HD';});
+ const activateDeep=()=>{if(viewer!==deepViewer)return;host.style.visibility='visible';host.style.pointerEvents='auto';host.style.background='#fff';viewport.classList.remove('zoomed');viewport.style.paddingBlock='';viewport.scrollTo(0,0);viewport.style.overflow='hidden';image.style.display='none';image.style.opacity='0';image.style.pointerEvents='none';info.textContent='7680 × 4320 px · HD';};
+ viewer.addHandler('tile-drawn',activateDeep);viewer.addHandler('tile-loaded',activateDeep);
  viewer.addHandler('open-failed',()=>{if(viewer===deepViewer)clearDeep();});
  viewer.addHandler('tile-load-failed',e=>{console.warn('Inside Tech HD tile',e.message,e.tile?.url);});setTimeout(()=>{if(viewer===deepViewer&&image.style.opacity!=='0')clearDeep();},12000);
  viewer.addHandler('canvas-hover',e=>{host.style.cursor=deepObject(e.position)?'pointer':'default';});
