@@ -251,3 +251,6 @@ dialog .viewer-controls{gap:10px}
 
 /* Xbox mobile : agrandir uniquement la vue initiale, sans toucher au zoom ni au PC. */
 @media(max-width:700px){dialog.xbox-mobile-fit .viewport:not(.zoomed){overflow:hidden}dialog.xbox-mobile-fit .viewport:not(.zoomed) img{width:110%;max-width:none;height:auto;max-height:none;object-fit:contain;flex-shrink:0}}
+
+/* Animation discrète des logos au survol du cadre. */
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){#gallery .card-brand svg{transition:transform 300ms cubic-bezier(.2,.7,.2,1),filter 300ms ease;transform-origin:center}#gallery .card:hover .card-brand svg{transform:scale(1.18) rotate(-7deg);filter:drop-shadow(0 3px 4px rgba(0,0,0,.16))}}
